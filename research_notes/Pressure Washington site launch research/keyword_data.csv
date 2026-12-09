@@ -1,0 +1,833 @@
+keyword,source_group,type,volume,cpc,competition,keyword_difficulty
+pressure washing services,General hiring queries,target,12100,7.47,0.2,6
+power washing services,General hiring queries,target,27100,7.47,0.2,41
+pressure cleaning services,General hiring queries,target,1300,6.85,0.61,22
+pressure washing company,General hiring queries,target,4400,8.93,0.38,37
+power washing company,General hiring queries,target,2400,8.93,0.38,43
+pressure washing contractors,General hiring queries,target,320,4.03,0.99,23
+residential pressure washing,General hiring queries,target,1900,2.33,0.5,40
+exterior house cleaning,General hiring queries,target,2400,5.52,0.89,65
+professional pressure washing,General hiring queries,target,1000,2.44,0.9,43
+affordable pressure washing,General hiring queries,target,720,2.42,0.9,24
+insured pressure washing company,General hiring queries,target,0,0,0,0
+pressure washing estimate,General hiring queries,target,90,6.74,0.71,0
+pressure washing quote,General hiring queries,target,140,8.75,0.59,1
+same day pressure washing,General hiring queries,target,20,7.29,0.4,0
+weekend pressure washing,General hiring queries,target,,,,
+one time pressure washing,General hiring queries,target,,,,
+annual pressure washing,General hiring queries,target,,,,
+house washing services,Residential service queries > House washing & siding,target,1000,6.64,0.35,3
+house power washing,Residential service queries > House washing & siding,target,1900,6.36,0.97,21
+house pressure washing,Residential service queries > House washing & siding,target,2400,6.36,0.97,44
+house soft washing,Residential service queries > House washing & siding,target,210,7.9,0.58,4
+low pressure house washing,Residential service queries > House washing & siding,target,170,6.06,0.64,0
+siding cleaning,Residential service queries > House washing & siding,target,1300,1.39,1,18
+vinyl siding cleaning,Residential service queries > House washing & siding,target,480,0.3,1,22
+brick house cleaning,Residential service queries > House washing & siding,target,20,2.12,0.97,0
+stucco cleaning,Residential service queries > House washing & siding,target,320,2.64,1,21
+wood siding cleaning,Residential service queries > House washing & siding,target,10,1.34,1,0
+fiber cement siding cleaning,Residential service queries > House washing & siding,target,20,0,0.68,0
+aluminum siding cleaning,Residential service queries > House washing & siding,target,110,0.89,1,22
+painted siding cleaning,Residential service queries > House washing & siding,target,,,,
+two story house washing,Residential service queries > House washing & siding,target,,,,
+three story house washing,Residential service queries > House washing & siding,target,,,,
+townhouse pressure washing,Residential service queries > House washing & siding,target,0,0,0,0
+duplex pressure washing,Residential service queries > House washing & siding,target,,,,
+mobile home washing,Residential service queries > House washing & siding,target,30,5.08,0.8,0
+soffit and fascia cleaning,Residential service queries > House washing & siding,target,40,4.85,0.72,14
+driveway pressure washing,"Residential service queries > Driveways, concrete & flatwork",target,2900,3.47,0.91,50
+driveway power washing,"Residential service queries > Driveways, concrete & flatwork",target,880,3.29,0.93,36
+driveway cleaning,"Residential service queries > Driveways, concrete & flatwork",target,2900,5.05,0.34,10
+concrete cleaning,"Residential service queries > Driveways, concrete & flatwork",target,8100,1.45,1,31
+concrete driveway cleaning,"Residential service queries > Driveways, concrete & flatwork",target,260,1.49,1,32
+paver driveway cleaning,"Residential service queries > Driveways, concrete & flatwork",target,0,4.9,0.92,0
+stamped concrete cleaning,"Residential service queries > Driveways, concrete & flatwork",target,30,1.51,1,0
+exposed aggregate cleaning,"Residential service queries > Driveways, concrete & flatwork",target,20,0,1,0
+sidewalk pressure washing,"Residential service queries > Driveways, concrete & flatwork",target,390,1.7,0.99,24
+walkway cleaning,"Residential service queries > Driveways, concrete & flatwork",target,140,2.64,0.87,5
+exterior step cleaning,"Residential service queries > Driveways, concrete & flatwork",target,,,,
+porch pressure washing,"Residential service queries > Driveways, concrete & flatwork",target,20,9.65,0.72,0
+concrete porch cleaning,"Residential service queries > Driveways, concrete & flatwork",target,,,,
+garage floor cleaning,"Residential service queries > Driveways, concrete & flatwork",target,390,1.23,1,30
+driveway cleaning and sealing,"Residential service queries > Driveways, concrete & flatwork",target,110,7.58,0.68,4
+paver cleaning and sealing,"Residential service queries > Driveways, concrete & flatwork",target,590,7.25,0.95,7
+driveway and sidewalk cleaning,"Residential service queries > Driveways, concrete & flatwork",target,70,2.39,0.85,0
+deck pressure washing,"Residential service queries > Decks, patios, pools & fences",target,590,3.2,0.9,29
+deck cleaning,"Residential service queries > Decks, patios, pools & fences",target,8100,1.09,0.98,38
+wood deck cleaning,"Residential service queries > Decks, patios, pools & fences",target,40,0.71,1,23
+composite deck cleaning,"Residential service queries > Decks, patios, pools & fences",target,170,0.3,0.98,20
+deck cleaning and staining,"Residential service queries > Decks, patios, pools & fences",target,260,2.57,0.84,39
+patio pressure washing,"Residential service queries > Decks, patios, pools & fences",target,590,3.51,0.92,33
+concrete patio cleaning,"Residential service queries > Decks, patios, pools & fences",target,390,1.01,1,39
+paver patio cleaning,"Residential service queries > Decks, patios, pools & fences",target,40,1.97,1,25
+brick patio cleaning,"Residential service queries > Decks, patios, pools & fences",target,20,1.68,0.99,0
+flagstone patio cleaning,"Residential service queries > Decks, patios, pools & fences",target,10,2.76,0.94,0
+stone patio cleaning,"Residential service queries > Decks, patios, pools & fences",target,50,2.17,1,22
+travertine cleaning,"Residential service queries > Decks, patios, pools & fences",target,720,2.04,0.99,27
+pool deck cleaning,"Residential service queries > Decks, patios, pools & fences",target,590,2.49,0.84,19
+pool enclosure cleaning,"Residential service queries > Decks, patios, pools & fences",target,90,3.79,0.24,2
+screen enclosure cleaning,"Residential service queries > Decks, patios, pools & fences",target,140,3.23,0.97,0
+fence pressure washing,"Residential service queries > Decks, patios, pools & fences",target,1000,4.28,0.87,29
+wood fence cleaning,"Residential service queries > Decks, patios, pools & fences",target,140,0.38,1,1
+vinyl fence cleaning,"Residential service queries > Decks, patios, pools & fences",target,170,0.4,0.98,18
+fence cleaning and staining,"Residential service queries > Decks, patios, pools & fences",target,260,3.96,0.87,21
+retaining wall cleaning,"Residential service queries > Decks, patios, pools & fences",target,10,3.03,1,0
+outdoor structure cleaning,"Residential service queries > Decks, patios, pools & fences",target,,,,
+roof cleaning,Residential service queries > Roofs & gutters,target,12100,7.9,0.62,21
+roof washing,Residential service queries > Roofs & gutters,target,6600,7.14,0.58,16
+roof soft washing,Residential service queries > Roofs & gutters,target,880,8.49,0.59,7
+shingle roof cleaning,Residential service queries > Roofs & gutters,target,320,2.54,1,45
+tile roof cleaning,Residential service queries > Roofs & gutters,target,1000,8.76,0.97,26
+metal roof cleaning,Residential service queries > Roofs & gutters,target,720,2.46,1,13
+roof black streak removal,Residential service queries > Roofs & gutters,target,0,0,0,0
+roof algae removal,Residential service queries > Roofs & gutters,target,1600,2.22,1,29
+roof moss removal,Residential service queries > Roofs & gutters,target,3600,3.26,0.95,43
+gutter cleaning,Residential service queries > Roofs & gutters,target,60500,13.79,0.7,62
+gutter exterior cleaning,Residential service queries > Roofs & gutters,target,0,5.51,0.95,0
+gutter stain removal,Residential service queries > Roofs & gutters,target,0,0,0.88,0
+roof and gutter cleaning,Residential service queries > Roofs & gutters,target,1000,12.81,0.86,44
+house and roof washing,Residential service queries > Roofs & gutters,target,30,9.03,0.66,0
+siding algae removal,Problems and buying occasions,target,20,1.08,1,0
+exterior mold cleaning,Problems and buying occasions,target,0,1.03,1,0
+siding mildew removal,Problems and buying occasions,target,,,,
+siding stain removal,Problems and buying occasions,target,10,0.69,0.97,0
+driveway oil stain removal,Problems and buying occasions,target,320,0.77,1,19
+concrete grease removal,Problems and buying occasions,target,,,,
+concrete rust removal,Problems and buying occasions,target,10,0.44,1,0
+irrigation rust stain removal,Problems and buying occasions,target,,,,
+driveway rust removal,Problems and buying occasions,target,0,0.41,1,0
+driveway tire mark removal,Problems and buying occasions,target,,,,
+concrete stain removal,Problems and buying occasions,target,390,0.63,1,22
+red clay stain removal,Problems and buying occasions,target,20,0,0.71,0
+patio algae removal,Problems and buying occasions,target,50,0.42,0.99,9
+sidewalk cleaning,Problems and buying occasions,target,720,1.75,0.99,1
+exterior bird dropping cleaning,Problems and buying occasions,target,,,,
+brick graffiti removal,Problems and buying occasions,target,,,,
+concrete graffiti removal,Problems and buying occasions,target,0,1.45,1,0
+brick efflorescence removal,Problems and buying occasions,target,50,0.98,1,8
+exterior mineral stain removal,Problems and buying occasions,target,,,,
+post construction exterior cleaning,Problems and buying occasions,target,0,0,0,0
+pre sale house washing,Problems and buying occasions,target,,,,
+exterior cleaning before painting,Problems and buying occasions,target,,,,
+pre sale exterior cleaning,Problems and buying occasions,target,0,0,0,0
+hoa exterior cleaning,Problems and buying occasions,target,,,,
+rental exterior cleaning,Problems and buying occasions,target,,,,
+rental property pressure washing,Problems and buying occasions,target,,,,
+seasonal house washing,Problems and buying occasions,target,0,0,0,0
+commercial pressure washing,Commercial and specialty queries > Property types,target,8100,2.12,1,25
+commercial power washing,Commercial and specialty queries > Property types,target,2900,2.91,0.82,14
+commercial exterior cleaning,Commercial and specialty queries > Property types,target,320,13.21,0.04,6
+building pressure washing,Commercial and specialty queries > Property types,target,210,6.62,0.6,34
+commercial building washing,Commercial and specialty queries > Property types,target,170,22.87,0.05,2
+office building washing,Commercial and specialty queries > Property types,target,10,0,0,0
+storefront pressure washing,Commercial and specialty queries > Property types,target,210,0,0.39,0
+retail exterior cleaning,Commercial and specialty queries > Property types,target,0,0,0,0
+shopping center pressure washing,Commercial and specialty queries > Property types,target,40,0,0.33,0
+strip mall pressure washing,Commercial and specialty queries > Property types,target,10,0,0,0
+apartment pressure washing,Commercial and specialty queries > Property types,target,140,3.58,0.88,18
+apartment exterior cleaning,Commercial and specialty queries > Property types,target,0,0,0,0
+condominium pressure washing,Commercial and specialty queries > Property types,target,,,,
+hoa pressure washing,Commercial and specialty queries > Property types,target,70,8.37,0.2,0
+townhome community washing,Commercial and specialty queries > Property types,target,,,,
+hotel pressure washing,Commercial and specialty queries > Property types,target,10,0,0.4,0
+motel pressure washing,Commercial and specialty queries > Property types,target,0,0,0,0
+restaurant pressure washing,Commercial and specialty queries > Property types,target,140,8.35,0.24,5
+school pressure washing,Commercial and specialty queries > Property types,target,10,0,0,0
+church pressure washing,Commercial and specialty queries > Property types,target,20,0,0,0
+healthcare exterior cleaning,Commercial and specialty queries > Property types,target,,,,
+senior living pressure washing,Commercial and specialty queries > Property types,target,,,,
+warehouse pressure washing,Commercial and specialty queries > Property types,target,110,2.19,0.69,5
+industrial pressure washing,Commercial and specialty queries > Property types,target,1000,2.14,1,26
+distribution center pressure washing,Commercial and specialty queries > Property types,target,10,0,0,0
+self storage pressure washing,Commercial and specialty queries > Property types,target,,,,
+gas station pressure washing,Commercial and specialty queries > Property types,target,110,6.71,0.18,0
+dealership pressure washing,Commercial and specialty queries > Property types,target,10,0,0,0
+stadium pressure washing,Commercial and specialty queries > Property types,target,0,0,0,0
+multi location pressure washing,Commercial and specialty queries > Property types,target,,,,
+parking garage cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,390,7.6,0.37,7
+parking garage pressure washing,Commercial and specialty queries > Commercial surfaces & problems,target,140,8.77,0.82,3
+parking structure cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,70,0,0,4
+parking lot pressure washing,Commercial and specialty queries > Commercial surfaces & problems,target,480,9,0.61,5
+parking deck cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,30,0,0.37,0
+commercial sidewalk cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,590,6.91,0.88,6
+retail sidewalk cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+sidewalk gum removal,Commercial and specialty queries > Commercial surfaces & problems,target,40,1.34,0.25,7
+gum removal,Commercial and specialty queries > Commercial surfaces & problems,target,320,1.28,0.53,36
+dumpster pad cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,590,3.66,0.09,7
+dumpster enclosure cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,30,0,0,0
+dumpster pad degreasing,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+restaurant dumpster pad cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+drive through cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+drive through degreasing,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+gas station concrete cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,20,0,0.36,0
+gas station canopy cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,20,0,0.69,0
+loading dock cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,170,8.96,0.12,7
+loading dock degreasing,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+warehouse floor cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,720,7.94,1,23
+commercial oil stain removal,Commercial and specialty queries > Commercial surfaces & problems,target,0,0,0,0
+commercial awning cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,170,26.42,0.91,2
+facade cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,590,0,0.35,8
+commercial brick cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,20,0,1,0
+commercial graffiti removal,Commercial and specialty queries > Commercial surfaces & problems,target,110,0,0.71,15
+storefront graffiti removal,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+restaurant patio cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,0,0,0,0
+outdoor dining area cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+apartment breezeway cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,110,0,0.71,0
+apartment stairwell cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,0,0,0,0
+commercial pool deck cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+playground cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,110,2.05,0.41,8
+stadium cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,260,14.15,0.09,17
+post construction pressure washing,Commercial and specialty queries > Commercial surfaces & problems,target,20,0,0.5,0
+new construction exterior cleaning,Commercial and specialty queries > Commercial surfaces & problems,target,,,,
+commercial pressure washing quote,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+commercial pressure washing contractor,"Commercial and specialty queries > Bids, contracts & scheduling",target,50,0,0,14
+property management pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,20,0,0,0
+hoa pressure washing contractor,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+commercial pressure washing contracts,"Commercial and specialty queries > Bids, contracts & scheduling",target,20,0,0,0
+recurring storefront cleaning,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+parking garage maintenance cleaning,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+dumpster pad cleaning contracts,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+overnight pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+after hours commercial cleaning,"Commercial and specialty queries > Bids, contracts & scheduling",target,20,7.06,0.65,0
+emergency pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,20,0,0.79,0
+emergency graffiti removal,"Commercial and specialty queries > Bids, contracts & scheduling",target,0,0,0,0
+insured pressure washing contractor,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+water reclamation pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,40,0,0.35,4
+wastewater recovery pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+hot water pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,170,1.58,1,22
+commercial soft washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,140,0,0,37
+multi property pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+national pressure washing services,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+multi state pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",target,,,,
+pressure washing subcontractor,"Commercial and specialty queries > Bids, contracts & scheduling",target,10,3.97,0.81,0
+mobile fleet washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,260,3.79,0.09,5
+fleet washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,590,3.21,0.43,5
+commercial truck washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,260,2.73,0.3,18
+on site truck washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,20,6.99,0.39,0
+semi truck washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,390,4.79,0.2,13
+box truck washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,,,,
+delivery fleet washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,,,,
+bus washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,40,2.95,0.16,0
+school bus washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,10,0,0,0
+trailer washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,30,4.07,0.08,10
+heavy equipment cleaning,"Commercial and specialty queries > Fleet, equipment & vehicles",target,210,2.76,0.76,8
+construction equipment cleaning,"Commercial and specialty queries > Fleet, equipment & vehicles",target,70,0,0,4
+agricultural equipment cleaning,"Commercial and specialty queries > Fleet, equipment & vehicles",target,0,0,0,0
+equipment degreasing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,10,0,0,0
+boat washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,390,0.87,1,23
+rv washing,"Commercial and specialty queries > Fleet, equipment & vehicles",target,170,1.02,0.92,7
+pressure washing cost,Pricing and comparison queries,target,390,1.7,0.91,34
+pressure washing prices,Pricing and comparison queries,target,1600,2.16,0.93,29
+pressure washing cost per square foot,Pricing and comparison queries,target,320,2.54,0.19,34
+power washing cost,Pricing and comparison queries,target,1300,2.05,0.94,5
+house pressure washing cost,Pricing and comparison queries,target,210,3.78,0.6,33
+house washing cost,Pricing and comparison queries,target,140,3.7,0.59,24
+house soft washing cost,Pricing and comparison queries,target,,,,
+two story house washing cost,Pricing and comparison queries,target,,,,
+three story house washing cost,Pricing and comparison queries,target,,,,
+siding cleaning cost,Pricing and comparison queries,target,50,5.52,0.63,24
+brick house washing cost,Pricing and comparison queries,target,,,,
+stucco cleaning cost,Pricing and comparison queries,target,0,0,0,0
+driveway cleaning cost,Pricing and comparison queries,target,70,2.77,0.5,1
+driveway cleaning cost per square foot,Pricing and comparison queries,target,20,0,0,0
+concrete cleaning cost,Pricing and comparison queries,target,20,0,0.2,0
+patio cleaning cost,Pricing and comparison queries,target,50,2.52,0.66,5
+deck cleaning cost,Pricing and comparison queries,target,20,2.35,0.52,0
+fence cleaning cost,Pricing and comparison queries,target,0,0,0,0
+roof cleaning cost,Pricing and comparison queries,target,1000,6.05,0.59,21
+roof soft washing cost,Pricing and comparison queries,target,0,6.08,0.6,0
+gutter exterior cleaning cost,Pricing and comparison queries,target,,,,
+paver cleaning and sealing cost,Pricing and comparison queries,target,170,4.05,0.14,12
+commercial pressure washing cost,Pricing and comparison queries,target,90,0,0,35
+commercial pressure washing pricing,Pricing and comparison queries,target,30,4.02,0.54,23
+parking garage cleaning cost,Pricing and comparison queries,target,10,0,0,0
+dumpster pad cleaning cost,Pricing and comparison queries,target,20,0,0.29,0
+graffiti removal cost,Pricing and comparison queries,target,70,0,0.04,11
+fleet washing cost,Pricing and comparison queries,target,20,0,0,0
+pressure washing vs soft washing,Pricing and comparison queries,target,140,3.56,0.07,0
+power washing vs pressure washing,Pricing and comparison queries,target,720,0.75,0.31,25
+house washing methods,Pricing and comparison queries,target,,,,
+house washing service scope,Pricing and comparison queries,target,,,,
+pressure washing near me,General hiring queries,query,33100,7.87,0.61,47
+pressure washing services near me,General hiring queries,query,6600,7.87,0.61,29
+local pressure washing services,General hiring queries,query,390,7.4,0.67,24
+power washing near me,General hiring queries,query,12100,7.87,0.61,25
+power washing services near me,General hiring queries,query,22200,7.93,0.8,26
+local power washing,General hiring queries,query,880,6.57,0.66,17
+pressure cleaning near me,General hiring queries,query,1900,7.87,0.61,28
+pressure cleaning services near me,General hiring queries,query,260,10.3,0.34,20
+pressure washing companies near me,General hiring queries,query,5400,8.08,0.63,2
+pressure washing company near me,General hiring queries,query,1600,8.08,0.63,17
+power washing companies near me,General hiring queries,query,5400,7.87,0.61,33
+power washing contractors near me,General hiring queries,query,170,5.26,0.27,0
+pressure washing contractors near me,General hiring queries,query,90,6.28,0.4,16
+hire a pressure washing contractor,General hiring queries,query,,,,
+residential pressure washing near me,General hiring queries,query,320,0,0,21
+home pressure washing services,General hiring queries,query,590,7.47,0.63,17
+exterior cleaning services near me,General hiring queries,query,210,9.5,0.28,1
+home exterior cleaning company,General hiring queries,query,0,0,1,0
+professional pressure washing near me,General hiring queries,query,210,7.48,0.68,26
+professional power washing services,General hiring queries,query,320,7.43,0.15,38
+best pressure washing company near me,General hiring queries,query,210,7.43,0.59,18
+top rated pressure washing near me,General hiring queries,query,70,7.36,0.47,12
+affordable pressure washing near me,General hiring queries,query,260,13.44,0.46,6
+cheap pressure washing services,General hiring queries,query,30,0,0,0
+insured pressure washing company near me,General hiring queries,query,,,,
+licensed and insured power washing,General hiring queries,query,,,,
+pressure washing free estimate,General hiring queries,query,0,0,0,0
+free power washing quote,General hiring queries,query,,,,
+pressure washing quote online,General hiring queries,query,0,0,0,0
+get a pressure washing quote,General hiring queries,query,0,0,0,0
+book pressure washing online,General hiring queries,query,,,,
+schedule power washing service,General hiring queries,query,,,,
+same day pressure washing near me,General hiring queries,query,20,15.8,0.89,0
+pressure washing available today,General hiring queries,query,,,,
+weekend pressure washing service,General hiring queries,query,,,,
+saturday power washing,General hiring queries,query,,,,
+one time pressure washing service,General hiring queries,query,,,,
+annual pressure washing service,General hiring queries,query,,,,
+house washing near me,Residential service queries > House washing & siding,query,5400,6.8,0.43,40
+house washing services near me,Residential service queries > House washing & siding,query,2400,6.49,0.66,12
+house power washing near me,Residential service queries > House washing & siding,query,2900,8.29,0.91,40
+power wash my house,Residential service queries > House washing & siding,query,140,9.69,1,38
+house pressure washing near me,Residential service queries > House washing & siding,query,2400,8.29,0.91,20
+company to pressure wash house,Residential service queries > House washing & siding,query,,,,
+soft wash house near me,Residential service queries > House washing & siding,query,110,9.23,0.75,39
+soft washing house services,Residential service queries > House washing & siding,query,,,,
+low pressure exterior cleaning,Residential service queries > House washing & siding,query,70,0,0.33,6
+exterior house cleaning near me,Residential service queries > House washing & siding,query,390,6.57,0.53,12
+wash outside of house,Residential service queries > House washing & siding,query,140,5.46,0.9,24
+siding cleaning near me,Residential service queries > House washing & siding,query,880,7.32,0.21,8
+siding washing services,Residential service queries > House washing & siding,query,20,0,0,0
+vinyl siding cleaning service,Residential service queries > House washing & siding,query,110,5.91,0.59,8
+vinyl siding washing near me,Residential service queries > House washing & siding,query,50,6.92,0.89,10
+brick house washing near me,Residential service queries > House washing & siding,query,,,,
+brick exterior cleaning service,Residential service queries > House washing & siding,query,,,,
+stucco cleaning service near me,Residential service queries > House washing & siding,query,20,7.87,0.99,0
+stucco house washing,Residential service queries > House washing & siding,query,0,0,0,0
+wood siding cleaning service,Residential service queries > House washing & siding,query,,,,
+cedar siding washing,Residential service queries > House washing & siding,query,,,,
+hardie siding cleaning service,Residential service queries > House washing & siding,query,,,,
+aluminum siding cleaning service,Residential service queries > House washing & siding,query,,,,
+painted siding washing service,Residential service queries > House washing & siding,query,,,,
+painted exterior cleaning,Residential service queries > House washing & siding,query,,,,
+two story house washing near me,Residential service queries > House washing & siding,query,,,,
+two story house pressure washing,Residential service queries > House washing & siding,query,0,0,0,0
+three story house washing service,Residential service queries > House washing & siding,query,,,,
+townhouse exterior cleaning,Residential service queries > House washing & siding,query,,,,
+townhome pressure washing,Residential service queries > House washing & siding,query,,,,
+duplex exterior cleaning service,Residential service queries > House washing & siding,query,,,,
+mobile home pressure washing near me,Residential service queries > House washing & siding,query,70,5.11,0.83,9
+manufactured home washing,Residential service queries > House washing & siding,query,0,0,0,0
+soffit cleaning service,Residential service queries > House washing & siding,query,0,0,0.33,0
+fascia cleaning service,Residential service queries > House washing & siding,query,0,0,1,0
+exterior trim cleaning service,Residential service queries > House washing & siding,query,,,,
+driveway pressure washing near me,"Residential service queries > Driveways, concrete & flatwork",query,390,8.97,0.66,16
+pressure wash driveway service,"Residential service queries > Driveways, concrete & flatwork",query,50,7.67,0.15,21
+driveway power washing near me,"Residential service queries > Driveways, concrete & flatwork",query,210,10.69,0.73,19
+driveway power washing company,"Residential service queries > Driveways, concrete & flatwork",query,50,9.6,0.7,60
+driveway cleaning services near me,"Residential service queries > Driveways, concrete & flatwork",query,480,7.28,0.48,10
+professional driveway cleaning,"Residential service queries > Driveways, concrete & flatwork",query,110,4.96,0.65,5
+concrete cleaning near me,"Residential service queries > Driveways, concrete & flatwork",query,2900,5.54,0.23,4
+concrete pressure washing service,"Residential service queries > Driveways, concrete & flatwork",query,50,7.13,0.39,5
+concrete driveway cleaning service,"Residential service queries > Driveways, concrete & flatwork",query,70,3.87,0.2,8
+paver driveway cleaning near me,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+brick driveway cleaning,"Residential service queries > Driveways, concrete & flatwork",query,10,3.37,0.96,0
+stamped concrete driveway cleaning,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+exposed aggregate driveway cleaning,"Residential service queries > Driveways, concrete & flatwork",query,20,0,0.29,0
+circular driveway pressure washing,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+long driveway cleaning service,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+sidewalk pressure washing near me,"Residential service queries > Driveways, concrete & flatwork",query,50,3.4,0.08,12
+sidewalk cleaning service,"Residential service queries > Driveways, concrete & flatwork",query,70,4.65,0.33,0
+walkway pressure washing service,"Residential service queries > Driveways, concrete & flatwork",query,0,0,0,0
+front walkway cleaning,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+front steps pressure washing,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+concrete steps cleaning,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+front porch pressure washing near me,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+concrete porch cleaning service,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+backyard concrete cleaning,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+concrete slab pressure washing,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+garage floor pressure washing service,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+garage concrete cleaning,"Residential service queries > Driveways, concrete & flatwork",query,20,1.22,1,0
+concrete cleaning and sealing,"Residential service queries > Driveways, concrete & flatwork",query,170,4.44,0.94,22
+paver cleaning and sealing near me,"Residential service queries > Driveways, concrete & flatwork",query,1000,8.43,0.41,0
+paver restoration service,"Residential service queries > Driveways, concrete & flatwork",query,0,0,0,0
+driveway and sidewalk cleaning package,"Residential service queries > Driveways, concrete & flatwork",query,,,,
+deck pressure washing near me,"Residential service queries > Decks, patios, pools & fences",query,90,7.54,0.3,2
+deck power washing service,"Residential service queries > Decks, patios, pools & fences",query,50,5.86,0.28,7
+deck cleaning services near me,"Residential service queries > Decks, patios, pools & fences",query,110,4.58,0.25,0
+professional deck cleaning,"Residential service queries > Decks, patios, pools & fences",query,50,4.29,0.76,6
+wood deck cleaning service,"Residential service queries > Decks, patios, pools & fences",query,40,5.13,0.3,23
+wooden deck washing,"Residential service queries > Decks, patios, pools & fences",query,,,,
+composite deck cleaning near me,"Residential service queries > Decks, patios, pools & fences",query,20,0,0.95,0
+trex deck cleaning service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+deck washing before staining,"Residential service queries > Decks, patios, pools & fences",query,,,,
+patio pressure washing near me,"Residential service queries > Decks, patios, pools & fences",query,70,12.44,0.13,0
+patio power washing service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+concrete patio cleaning service,"Residential service queries > Decks, patios, pools & fences",query,30,5.14,0.7,6
+paver patio cleaning near me,"Residential service queries > Decks, patios, pools & fences",query,320,0,0.33,0
+brick patio cleaning service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+flagstone patio cleaning service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+natural stone patio cleaning service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+travertine patio cleaning service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+pool deck pressure washing near me,"Residential service queries > Decks, patios, pools & fences",query,,,,
+pool cage cleaning near me,"Residential service queries > Decks, patios, pools & fences",query,210,8.12,0.23,0
+screened porch cleaning,"Residential service queries > Decks, patios, pools & fences",query,20,1.61,0.96,0
+screen enclosure washing,"Residential service queries > Decks, patios, pools & fences",query,,,,
+fence pressure washing near me,"Residential service queries > Decks, patios, pools & fences",query,70,5.29,0.69,0
+fence power washing service,"Residential service queries > Decks, patios, pools & fences",query,0,0,0,0
+wood fence cleaning service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+wooden fence washing,"Residential service queries > Decks, patios, pools & fences",query,,,,
+vinyl fence cleaning near me,"Residential service queries > Decks, patios, pools & fences",query,10,0,0,0
+white vinyl fence washing,"Residential service queries > Decks, patios, pools & fences",query,,,,
+fence washing before staining,"Residential service queries > Decks, patios, pools & fences",query,,,,
+retaining wall cleaning service,"Residential service queries > Decks, patios, pools & fences",query,,,,
+retaining wall pressure washing,"Residential service queries > Decks, patios, pools & fences",query,,,,
+pergola cleaning service,"Residential service queries > Decks, patios, pools & fences",query,20,0,0.97,0
+gazebo pressure washing,"Residential service queries > Decks, patios, pools & fences",query,,,,
+roof cleaning near me,Residential service queries > Roofs & gutters,query,12100,11.76,0.28,27
+roof cleaning services,Residential service queries > Roofs & gutters,query,2400,9.82,0.15,11
+roof washing near me,Residential service queries > Roofs & gutters,query,2900,10.65,0.42,22
+professional roof washing,Residential service queries > Roofs & gutters,query,20,4.16,0.93,0
+soft wash roof cleaning near me,Residential service queries > Roofs & gutters,query,720,8.85,0.83,3
+roof pressure washing near me,Residential service queries > Roofs & gutters,query,1000,11.48,0.84,30
+roof power washing service,Residential service queries > Roofs & gutters,query,20,0,0.14,0
+shingle roof cleaning service,Residential service queries > Roofs & gutters,query,10,0,0,0
+tile roof cleaning near me,Residential service queries > Roofs & gutters,query,480,11.69,0.84,13
+metal roof cleaning service,Residential service queries > Roofs & gutters,query,20,13.65,0.62,0
+black streaks on roof cleaning service,Residential service queries > Roofs & gutters,query,,,,
+roof algae removal service,Residential service queries > Roofs & gutters,query,20,0,0,0
+roof moss removal near me,Residential service queries > Roofs & gutters,query,480,10.57,0.74,5
+roof mildew cleaning service,Residential service queries > Roofs & gutters,query,,,,
+gutter cleaning near me,Residential service queries > Roofs & gutters,query,60500,9.64,0.78,39
+gutter cleaning services,Residential service queries > Roofs & gutters,query,6600,14,0.12,29
+gutter whitening service,Residential service queries > Roofs & gutters,query,0,0,0,0
+black streak removal from gutters,Residential service queries > Roofs & gutters,query,,,,
+gutter stripe cleaning,Residential service queries > Roofs & gutters,query,,,,
+roof and gutter cleaning service,Residential service queries > Roofs & gutters,query,10,0,0,0
+house and roof washing package,Residential service queries > Roofs & gutters,query,,,,
+green algae removal from siding service,Problems and buying occasions,query,,,,
+mold on house exterior cleaning service,Problems and buying occasions,query,,,,
+mildew removal from siding company,Problems and buying occasions,query,,,,
+black stains on siding cleaning service,Problems and buying occasions,query,,,,
+oil stain removal driveway service,Problems and buying occasions,query,,,,
+grease stain removal concrete service,Problems and buying occasions,query,,,,
+rust stain removal concrete near me,Problems and buying occasions,query,,,,
+sprinkler rust stain removal service,Problems and buying occasions,query,,,,
+fertilizer rust stain removal driveway,Problems and buying occasions,query,,,,
+tire mark removal driveway service,Problems and buying occasions,query,,,,
+leaf stain removal concrete service,Problems and buying occasions,query,,,,
+red clay stain removal driveway service,Problems and buying occasions,query,,,,
+battery acid stain removal concrete,Problems and buying occasions,query,,,,
+algae removal patio service,Problems and buying occasions,query,,,,
+slippery sidewalk cleaning service,Problems and buying occasions,query,,,,
+mold removal pool deck service,Problems and buying occasions,query,,,,
+bird dropping removal exterior service,Problems and buying occasions,query,,,,
+graffiti removal from brick near me,Problems and buying occasions,query,,,,
+graffiti removal from concrete service,Problems and buying occasions,query,,,,
+efflorescence removal brick service,Problems and buying occasions,query,,,,
+calcium deposit removal exterior service,Problems and buying occasions,query,,,,
+construction dirt removal house exterior,Problems and buying occasions,query,,,,
+pressure washing before selling house,Problems and buying occasions,query,,,,
+house washing before painting,Problems and buying occasions,query,,,,
+pressure washing before appraisal,Problems and buying occasions,query,,,,
+pressure washing for hoa notice,Problems and buying occasions,query,,,,
+move out exterior cleaning service,Problems and buying occasions,query,,,,
+pressure washing rental house between tenants,Problems and buying occasions,query,,,,
+spring house washing service,Problems and buying occasions,query,0,0,0,0
+driveway cleaning before sealing,Problems and buying occasions,query,0,0,0,0
+commercial pressure washing near me,Commercial and specialty queries > Property types,query,1000,9.76,0.55,5
+commercial power washing company near me,Commercial and specialty queries > Property types,query,90,20.72,0.91,0
+commercial exterior cleaning contractors,Commercial and specialty queries > Property types,query,,,,
+building pressure washing near me,Commercial and specialty queries > Property types,query,30,0,0.29,0
+commercial building washing service,Commercial and specialty queries > Property types,query,10,0,0,0
+office building exterior cleaning,Commercial and specialty queries > Property types,query,0,0,0,0
+storefront pressure washing near me,Commercial and specialty queries > Property types,query,,,,
+retail store exterior cleaning service,Commercial and specialty queries > Property types,query,,,,
+strip mall power washing service,Commercial and specialty queries > Property types,query,,,,
+apartment complex pressure washing,Commercial and specialty queries > Property types,query,140,3.31,0.6,11
+apartment building exterior cleaning,Commercial and specialty queries > Property types,query,40,0,0,0
+condominium exterior cleaning company,Commercial and specialty queries > Property types,query,,,,
+townhome community exterior cleaning,Commercial and specialty queries > Property types,query,,,,
+hotel exterior cleaning service,Commercial and specialty queries > Property types,query,,,,
+motel pressure washing service,Commercial and specialty queries > Property types,query,,,,
+restaurant exterior pressure washing,Commercial and specialty queries > Property types,query,10,0,0,0
+school exterior pressure washing,Commercial and specialty queries > Property types,query,,,,
+church pressure washing service,Commercial and specialty queries > Property types,query,,,,
+hospital exterior cleaning contractor,Commercial and specialty queries > Property types,query,,,,
+assisted living exterior cleaning,Commercial and specialty queries > Property types,query,,,,
+warehouse exterior pressure washing,Commercial and specialty queries > Property types,query,,,,
+industrial facility pressure washing,Commercial and specialty queries > Property types,query,10,0,0,0
+distribution center exterior cleaning,Commercial and specialty queries > Property types,query,,,,
+self storage facility pressure washing,Commercial and specialty queries > Property types,query,,,,
+gas station pressure washing service,Commercial and specialty queries > Property types,query,0,0,0,0
+car dealership pressure washing,Commercial and specialty queries > Property types,query,0,0,0,0
+stadium pressure washing contractor,Commercial and specialty queries > Property types,query,,,,
+multi location pressure washing company,Commercial and specialty queries > Property types,query,,,,
+parking garage cleaning near me,Commercial and specialty queries > Commercial surfaces & problems,query,50,0,0.33,0
+parking garage pressure washing contractor,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+parking structure power washing service,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+parking lot pressure washing near me,Commercial and specialty queries > Commercial surfaces & problems,query,20,0,0.01,0
+parking deck cleaning company,Commercial and specialty queries > Commercial surfaces & problems,query,0,0,0,0
+commercial sidewalk pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,720,0,0,14
+shopping center sidewalk cleaning,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+storefront sidewalk gum removal,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+chewing gum removal service near me,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+dumpster pad cleaning near me,Commercial and specialty queries > Commercial surfaces & problems,query,40,0,0.28,0
+dumpster enclosure pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,40,0,0,16
+dumpster area grease removal,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+drive thru pressure washing service,Commercial and specialty queries > Commercial surfaces & problems,query,10,0,0,0
+restaurant drive thru grease removal,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+loading dock pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,50,0,0,0
+loading bay grease cleaning service,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+warehouse floor pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,0,0,0,0
+commercial concrete oil stain removal,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+commercial awning cleaning near me,Commercial and specialty queries > Commercial surfaces & problems,query,0,0,0,0
+building facade cleaning service,Commercial and specialty queries > Commercial surfaces & problems,query,10,0,0,0
+brick building cleaning contractor,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+commercial graffiti removal near me,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+graffiti removal from storefront,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+restaurant patio pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+outdoor dining area cleaning service,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+apartment breezeway pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+apartment stairwell pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+community pool deck cleaning company,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+playground pressure washing service,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+stadium seating pressure washing,Commercial and specialty queries > Commercial surfaces & problems,query,,,,
+commercial pressure washing bid,"Commercial and specialty queries > Bids, contracts & scheduling",query,0,0,0,0
+pressure washing contractor for property managers,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+hoa pressure washing proposal,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+apartment pressure washing estimate,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+annual commercial pressure washing contract,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+monthly storefront pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+quarterly parking garage cleaning,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+recurring dumpster pad cleaning,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+overnight commercial pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+after hours pressure washing company,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+weekend commercial pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+emergency commercial pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",query,10,0,0.24,0
+emergency graffiti removal service,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+insured commercial pressure washing contractor,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+pressure washing contractor with certificate of insurance,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+pressure washing with water reclamation,"Commercial and specialty queries > Bids, contracts & scheduling",query,10,0,0,0
+hot water commercial pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+commercial soft washing contractor,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+pressure washing vendor for multiple properties,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+national pressure washing vendor,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+multi state commercial pressure washing,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+pressure washing subcontractor near me,"Commercial and specialty queries > Bids, contracts & scheduling",query,,,,
+mobile fleet washing near me,"Commercial and specialty queries > Fleet, equipment & vehicles",query,70,4.14,0.44,5
+fleet pressure washing service,"Commercial and specialty queries > Fleet, equipment & vehicles",query,0,0,0,0
+commercial truck washing near me,"Commercial and specialty queries > Fleet, equipment & vehicles",query,90,3.67,0.33,1
+on site truck washing service,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+semi truck fleet washing,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+box truck fleet cleaning,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+delivery van fleet washing,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+bus fleet washing service,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+school bus washing contractor,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+trailer exterior washing service,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+heavy equipment pressure washing,"Commercial and specialty queries > Fleet, equipment & vehicles",query,70,0,0,2
+construction equipment washing service,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+farm equipment pressure washing,"Commercial and specialty queries > Fleet, equipment & vehicles",query,0,0,0,0
+machinery degreasing service,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+boat exterior washing service,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+rv exterior washing near me,"Commercial and specialty queries > Fleet, equipment & vehicles",query,,,,
+how much does pressure washing cost,Pricing and comparison queries,query,720,1.28,0.86,33
+pressure washing prices near me,Pricing and comparison queries,query,110,3.51,0.73,37
+power washing prices,Pricing and comparison queries,query,1300,2.05,0.94,12
+how much to pressure wash a house,Pricing and comparison queries,query,720,2.62,0.46,23
+house washing prices near me,Pricing and comparison queries,query,70,3.41,0.76,8
+soft wash house cost,Pricing and comparison queries,query,110,4.46,0.06,0
+cost to wash a 1500 square foot house,Pricing and comparison queries,query,,,,
+cost to wash a 2000 square foot house,Pricing and comparison queries,query,,,,
+cost to wash a 2500 square foot house,Pricing and comparison queries,query,,,,
+cost to wash a 3000 square foot house,Pricing and comparison queries,query,,,,
+two story house pressure washing cost,Pricing and comparison queries,query,,,,
+vinyl siding cleaning cost,Pricing and comparison queries,query,20,0,0.14,0
+brick house cleaning cost,Pricing and comparison queries,query,,,,
+stucco house washing cost,Pricing and comparison queries,query,,,,
+driveway pressure washing cost,Pricing and comparison queries,query,140,4.06,0.6,15
+two car driveway pressure washing cost,Pricing and comparison queries,query,,,,
+three car driveway pressure washing cost,Pricing and comparison queries,query,,,,
+concrete cleaning prices,Pricing and comparison queries,query,20,0,0.33,0
+patio pressure washing cost,Pricing and comparison queries,query,20,0,0.93,0
+deck power washing cost,Pricing and comparison queries,query,20,3.67,0.26,0
+fence pressure washing cost,Pricing and comparison queries,query,30,3.38,0.6,0
+soft wash roof cleaning cost,Pricing and comparison queries,query,320,5.33,0.54,7
+commercial pressure washing prices,Pricing and comparison queries,query,720,4.02,0.54,30
+commercial pressure washing cost per square foot,Pricing and comparison queries,query,10,0,0,0
+parking garage pressure washing cost,Pricing and comparison queries,query,0,0,0,0
+dumpster pad cleaning prices,Pricing and comparison queries,query,20,0,0.12,0
+fleet washing prices per truck,Pricing and comparison queries,query,,,,
+soft washing vs pressure washing house,Pricing and comparison queries,query,,,,
+is professional pressure washing worth it,Pricing and comparison queries,query,,,,
+what is included in house washing,Pricing and comparison queries,query,,,,
+does pressure washing include cleaning gutters,Pricing and comparison queries,query,,,,
+pressure washing,Discovered > head-term wording check,discovered,33100,1.08,1,59
+power washing,Discovered > head-term wording check,discovered,14800,7.79,0.63,9
+pressure cleaning,Discovered > head-term wording check,discovered,1000,2.59,1,51
+soft washing,Discovered > head-term wording check,discovered,5400,2.41,0.92,22
+house washing,Discovered > head-term wording check,discovered,5400,6.67,0.38,4
+power washing service,Discovered > researcher candidate check (missing-keyword test),discovered,2400,7.47,0.2,5
+pressure wash,Discovered > researcher candidate check (missing-keyword test),discovered,4400,1.08,1,58
+power wash,Discovered > researcher candidate check (missing-keyword test),discovered,12100,1.33,1,49
+power washing service near me,Discovered > researcher candidate check (missing-keyword test),discovered,590,7.92,0.79,34
+power wash near me,Discovered > researcher candidate check (missing-keyword test),discovered,2900,7.87,0.61,12
+pressure wash near me,Discovered > researcher candidate check (missing-keyword test),discovered,1000,7.24,0.73,22
+powerwashing near me,Discovered > researcher candidate check (missing-keyword test),discovered,4400,7.87,0.61,19
+pressure washer service near me,Discovered > researcher candidate check (missing-keyword test),discovered,1000,8.7,0.66,3
+pressure washing companies,Discovered > researcher candidate check (missing-keyword test),discovered,2400,8.93,0.38,36
+power washing companies,Discovered > researcher candidate check (missing-keyword test),discovered,2400,8.93,0.38,37
+pressure washing business,Discovered > researcher candidate check (missing-keyword test),discovered,2900,3.39,0.56,26
+mobile pressure washing,Discovered > researcher candidate check (missing-keyword test),discovered,260,2.35,1,29
+exterior cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,1300,6.9,0.31,46
+exterior cleaning services,Discovered > researcher candidate check (missing-keyword test),discovered,1000,7.53,0.23,8
+soft wash,Discovered > researcher candidate check (missing-keyword test),discovered,2400,2.41,0.92,36
+soft washing near me,Discovered > researcher candidate check (missing-keyword test),discovered,1600,7.69,0.5,46
+soft wash near me,Discovered > researcher candidate check (missing-keyword test),discovered,590,7.94,0.26,1
+soft wash house,Discovered > researcher candidate check (missing-keyword test),discovered,880,6.6,0.53,15
+soft wash roof,Discovered > researcher candidate check (missing-keyword test),discovered,720,9.14,0.58,5
+soft wash roof cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,1900,8.58,0.5,4
+soft washing services,Discovered > researcher candidate check (missing-keyword test),discovered,1300,7.11,0.02,10
+power wash house,Discovered > researcher candidate check (missing-keyword test),discovered,1900,6.36,0.97,13
+pressure wash house,Discovered > researcher candidate check (missing-keyword test),discovered,2900,6.36,0.97,40
+pressure washing house,Discovered > researcher candidate check (missing-keyword test),discovered,1300,6.36,0.97,32
+power washing house,Discovered > researcher candidate check (missing-keyword test),discovered,1300,5.43,0.97,43
+house wash,Discovered > researcher candidate check (missing-keyword test),discovered,3600,1.71,0.96,28
+house washing service,Discovered > researcher candidate check (missing-keyword test),discovered,590,7.47,0.33,4
+house exterior cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,320,5.52,0.89,26
+house siding cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,590,2.29,1,42
+brick cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,590,0,0,40
+brick cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,50,5.97,0.49,4
+window cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,49500,7.96,0.46,61
+window cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,60500,6.56,0.55,47
+driveway cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,1300,6.28,0.15,13
+driveway washing,Discovered > researcher candidate check (missing-keyword test),discovered,90,2.08,1,26
+concrete pressure washing,Discovered > researcher candidate check (missing-keyword test),discovered,480,1.71,1,36
+concrete cleaning services,Discovered > researcher candidate check (missing-keyword test),discovered,1300,5.44,0.52,18
+concrete sealing near me,Discovered > researcher candidate check (missing-keyword test),discovered,2900,6.31,0.75,8
+paver cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,1300,2.31,0.99,35
+paver cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,170,8.21,0.4,0
+paver sealing,Discovered > researcher candidate check (missing-keyword test),discovered,4400,1.86,1,15
+paver sealing near me,Discovered > researcher candidate check (missing-keyword test),discovered,1300,9.77,0.54,1
+patio cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,1300,1.73,1,18
+patio cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,90,5.27,0.92,12
+patio cleaning services,Discovered > researcher candidate check (missing-keyword test),discovered,880,6.54,0.79,13
+deck cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,1900,7.04,0.21,1
+deck power washing,Discovered > researcher candidate check (missing-keyword test),discovered,1300,3.2,0.9,38
+deck washing,Discovered > researcher candidate check (missing-keyword test),discovered,590,0.71,1,25
+deck staining near me,Discovered > researcher candidate check (missing-keyword test),discovered,14800,7.71,0.82,24
+fence cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,2400,1.74,0.92,10
+fence cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,260,5.38,0.16,0
+fence power washing,Discovered > researcher candidate check (missing-keyword test),discovered,1000,4.7,0.74,21
+fence staining near me,Discovered > researcher candidate check (missing-keyword test),discovered,6600,9.3,0.75,23
+pool deck pressure washing,Discovered > researcher candidate check (missing-keyword test),discovered,140,6.65,0.46,5
+pool cage cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,110,4.19,0.97,1
+pool cage pressure washing,Discovered > researcher candidate check (missing-keyword test),discovered,30,12.07,0.82,25
+roof cleaning company,Discovered > researcher candidate check (missing-keyword test),discovered,1300,11.55,0.29,6
+roof power washing,Discovered > researcher candidate check (missing-keyword test),discovered,590,8.44,0.86,13
+roof cleaning companies near me,Discovered > researcher candidate check (missing-keyword test),discovered,720,11.04,0.66,12
+roof soft wash near me,Discovered > researcher candidate check (missing-keyword test),discovered,1300,8.32,0.68,3
+gutter cleaning service,Discovered > researcher candidate check (missing-keyword test),discovered,27100,14,0.12,42
+gutter cleaning cost,Discovered > researcher candidate check (missing-keyword test),discovered,3600,6.88,0.69,6
+gutter cleaning companies near me,Discovered > researcher candidate check (missing-keyword test),discovered,1600,19.27,0.74,19
+gutter cleaning prices,Discovered > researcher candidate check (missing-keyword test),discovered,1300,7.31,0.65,26
+how much does it cost to pressure wash a driveway,Discovered > researcher candidate check (missing-keyword test),discovered,260,2.56,0.3,29
+how much does power washing cost,Discovered > researcher candidate check (missing-keyword test),discovered,590,1.04,0.87,27
+how much to pressure wash a driveway,Discovered > researcher candidate check (missing-keyword test),discovered,480,2.31,0.38,18
+power washing house cost,Discovered > researcher candidate check (missing-keyword test),discovered,260,3.29,0.54,22
+pressure washing rates,Discovered > researcher candidate check (missing-keyword test),discovered,210,0.48,1,41
+how much does roof cleaning cost,Discovered > researcher candidate check (missing-keyword test),discovered,170,5.65,0.55,2
+pressure washing house cost,Discovered > researcher candidate check (missing-keyword test),discovered,320,3.8,0.55,11
+soft washing vs pressure washing,Discovered > researcher candidate check (missing-keyword test),discovered,320,1.54,0.23,15
+soft wash vs pressure wash,Discovered > researcher candidate check (missing-keyword test),discovered,480,2.28,0.27,0
+pressure washing vs power washing,Discovered > researcher candidate check (missing-keyword test),discovered,170,1.45,0.33,26
+what is soft washing,Discovered > researcher candidate check (missing-keyword test),discovered,390,1.24,0.17,16
+commercial pressure washing services,Discovered > researcher candidate check (missing-keyword test),discovered,1600,11.06,0.06,17
+commercial pressure washing companies,Discovered > researcher candidate check (missing-keyword test),discovered,590,13.71,0.08,30
+commercial power washing services,Discovered > researcher candidate check (missing-keyword test),discovered,720,11.06,0.06,35
+graffiti removal,Discovered > researcher candidate check (missing-keyword test),discovered,1900,4.9,0.86,30
+graffiti removal near me,Discovered > researcher candidate check (missing-keyword test),discovered,170,5.52,0.24,16
+graffiti removal services,Discovered > researcher candidate check (missing-keyword test),discovered,390,5.93,0.09,13
+parking lot cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,880,6.13,0.78,10
+parking lot cleaning services,Discovered > researcher candidate check (missing-keyword test),discovered,590,6.86,0.45,9
+building washing,Discovered > researcher candidate check (missing-keyword test),discovered,320,7.53,0.12,7
+awning cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,880,1.07,1,19
+awning cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,140,5.54,0.98,0
+fleet washing near me,Discovered > researcher candidate check (missing-keyword test),discovered,260,3.25,0.31,13
+rust removal from concrete,Discovered > researcher candidate check (missing-keyword test),discovered,110,0.66,1,23
+oil stain removal from concrete,Discovered > researcher candidate check (missing-keyword test),discovered,110,0.45,1,19
+siding mold removal,Discovered > researcher candidate check (missing-keyword test),discovered,10,1.36,1,0
+roof stain removal,Discovered > researcher candidate check (missing-keyword test),discovered,90,7.01,0.96,36
+sidewalk cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,70,0,0.66,0
+concrete cleaning service,Discovered > researcher candidate check (missing-keyword test),discovered,390,5.7,0.52,14
+exterior house washing,Discovered > researcher candidate check (missing-keyword test),discovered,480,5.46,0.9,34
+home power washing,Discovered > researcher candidate check (missing-keyword test),discovered,1300,6.11,0.97,41
+residential power washing,Discovered > researcher candidate check (missing-keyword test),discovered,720,3.71,0.89,49
+pressure washing houston,Discovered > Houston/Texas geo-modifier check,discovered,720,9.27,0.37,42
+pressure washing houston tx,Discovered > Houston/Texas geo-modifier check,discovered,390,8.4,0.45,42
+power washing houston,Discovered > Houston/Texas geo-modifier check,discovered,480,12.5,0.52,44
+power washing houston tx,Discovered > Houston/Texas geo-modifier check,discovered,140,8.4,0.45,41
+pressure washing services houston,Discovered > Houston/Texas geo-modifier check,discovered,320,9.27,0.37,32
+pressure washing company houston,Discovered > Houston/Texas geo-modifier check,discovered,90,15.1,0.11,33
+pressure washing companies houston,Discovered > Houston/Texas geo-modifier check,discovered,10,0,0.29,0
+pressure cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,10,8.93,0.38,0
+house washing houston,Discovered > Houston/Texas geo-modifier check,discovered,260,0,0.12,50
+soft washing houston,Discovered > Houston/Texas geo-modifier check,discovered,30,0,0.3,0
+roof cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,210,8.55,0.31,5
+driveway cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,70,0,0.17,0
+driveway pressure washing houston,Discovered > Houston/Texas geo-modifier check,discovered,50,0,0.86,38
+concrete cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,70,0,1,0
+gutter cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,1300,11.44,0.88,35
+commercial pressure washing houston,Discovered > Houston/Texas geo-modifier check,discovered,320,8.94,0.28,18
+fence cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,20,0,0,0
+deck cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,40,0,0.86,0
+graffiti removal houston,Discovered > Houston/Texas geo-modifier check,discovered,40,0,0.33,16
+window cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,390,6.42,0.53,36
+pressure washing katy tx,Discovered > Houston/Texas geo-modifier check,discovered,170,9.61,0.53,15
+pressure washing katy,Discovered > Houston/Texas geo-modifier check,discovered,170,9.61,0.53,34
+pressure washing the woodlands,Discovered > Houston/Texas geo-modifier check,discovered,170,10.07,0.29,24
+pressure washing sugar land,Discovered > Houston/Texas geo-modifier check,discovered,140,11.68,0.21,38
+pressure washing pearland,Discovered > Houston/Texas geo-modifier check,discovered,110,6.54,0.74,5
+pressure washing cypress tx,Discovered > Houston/Texas geo-modifier check,discovered,90,0,0,3
+pressure washing spring tx,Discovered > Houston/Texas geo-modifier check,discovered,320,14.45,0.27,22
+pressure washing league city,Discovered > Houston/Texas geo-modifier check,discovered,110,7.6,0.45,15
+pressure washing conroe,Discovered > Houston/Texas geo-modifier check,discovered,90,9.27,0.35,5
+pressure washing humble tx,Discovered > Houston/Texas geo-modifier check,discovered,30,7.1,0.77,22
+pressure washing pasadena tx,Discovered > Houston/Texas geo-modifier check,discovered,40,0,0,13
+pressure washing missouri city,Discovered > Houston/Texas geo-modifier check,discovered,40,7.94,0.24,3
+pressure washing kingwood,Discovered > Houston/Texas geo-modifier check,discovered,40,10.6,0.67,52
+pressure washing tomball,Discovered > Houston/Texas geo-modifier check,discovered,30,10.18,0.28,8
+pressure washing friendswood,Discovered > Houston/Texas geo-modifier check,discovered,70,9.22,0.98,8
+pressure washing richmond tx,Discovered > Houston/Texas geo-modifier check,discovered,10,0,0,0
+pressure washing baytown,Discovered > Houston/Texas geo-modifier check,discovered,40,0,0.61,9
+pressure washing dallas,Discovered > Houston/Texas geo-modifier check,discovered,320,8.11,0.47,19
+pressure washing san antonio,Discovered > Houston/Texas geo-modifier check,discovered,390,8.07,0.41,11
+pressure washing austin,Discovered > Houston/Texas geo-modifier check,discovered,880,11.07,0.43,21
+pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,201000,1.08,1,60
+craftsman cmepw2100 electric cold water pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,165000,0,0.25,31
+ryobi pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,60500,0.19,1,49
+electric pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,49500,0.58,1,40
+dewalt pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,18100,0.32,1,31
+greenworks pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,18100,0.33,1,43
+harbor freight pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,18100,0.61,1,29
+pressure power washer hose,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,18100,0.52,1,15
+pressure washer hose,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,18100,0,1,17
+pressure washing service,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,18100,7.47,0.2,27
+aquoxis pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,14800,0.85,0.99,29
+gas pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,14800,0.35,1,35
+home depot pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,14800,0.32,1,57
+portable pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,14800,0.48,1,30
+pressure washer rental,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,14800,1.19,0.57,19
+cordless pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,12100,0.38,1,40
+lowes pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,12100,0.33,1,42
+pressure washer sidewalk cleaner,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,12100,0.49,1,26
+pressure washer vs alternatives,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,12100,0,0,0
+simpson pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,12100,0.71,1,35
+best electric pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,9900,0.9,1,35
+best pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,9900,0.6,1,61
+craftsman pressure washer,Discovered > Semrush phrase_fullsearch: pressure washing,discovered,9900,0.4,1,43
+pressure washing service near me,Discovered > Semrush phrase_related: house washing,discovered,22200,7.87,0.61,18
+powerwashing,Discovered > Semrush phrase_related: house washing,discovered,9900,1.33,1,46
+pressure wash service near me,Discovered > Semrush phrase_related: house washing,discovered,3600,7.87,0.61,28
+de walt pressure washer,Discovered > Semrush phrase_questions: pressure washing,discovered,4400,0.32,1,24
+how long does pressure washer take,Discovered > Semrush phrase_questions: pressure washing,discovered,1900,0,0,28
+how to use a pressure washer,Discovered > Semrush phrase_questions: pressure washing,discovered,1900,0.42,0.15,27
+how to fix pressure washer not working,Discovered > Semrush phrase_questions: pressure washing,discovered,1600,0,0,42
+how much is a pressure washer,Discovered > Semrush phrase_questions: pressure washing,discovered,1300,0.53,0.97,47
+how to pressure wash a house,Discovered > Semrush phrase_questions: pressure washing,discovered,1300,0.39,0.63,37
+how to pressure wash a car,Discovered > Semrush phrase_questions: pressure washing,discovered,880,0.07,0.19,24
+how to start a pressure washing business,Discovered > Semrush phrase_questions: pressure washing,discovered,880,1.88,0.45,24
+why does pressure washer take so long,Discovered > Semrush phrase_questions: pressure washing,discovered,880,0,0,8
+how much does it cost to pressure wash a house,Discovered > Semrush phrase_questions: pressure washing,discovered,720,2.22,0.51,30
+roof pressure washing,Discovered > Semrush phrase_related: roof cleaning,discovered,6600,9.2,0.8,6
+roof cleaner,Discovered > Semrush phrase_related: roof cleaning,discovered,2400,7.9,0.62,22
+roof cleaning service,Discovered > Semrush phrase_related: roof cleaning,discovered,2400,9.82,0.15,5
+roof moss killer,Discovered > Semrush phrase_related: roof cleaning,discovered,2400,1.57,1,14
+how to get rid of moss on roof,Discovered > Semrush phrase_related: roof cleaning,discovered,1600,0.75,1,25
+moss on roof,Discovered > Semrush phrase_related: roof cleaning,discovered,1600,4.92,0.61,29
+driveway cleaner,Discovered > Semrush phrase_related: driveway cleaning,discovered,2900,2.03,1,22
+pressure washing driveway,Discovered > Semrush phrase_related: driveway cleaning,discovered,2400,3.47,0.91,46
+driveway cleaning services,Discovered > Semrush phrase_related: driveway cleaning,discovered,1300,4.96,0.51,8
+power washing driveway,Discovered > Semrush phrase_related: driveway cleaning,discovered,1300,3.29,0.93,47
+clean driveway,Discovered > Semrush phrase_related: driveway cleaning,discovered,1000,2.03,1,28
+driveway cleaning service,Discovered > Semrush phrase_related: driveway cleaning,discovered,1000,5.44,0.65,5
+power wash driveway,Discovered > Semrush phrase_related: driveway cleaning,discovered,1000,3.29,0.93,57
+houston pressure washing,Discovered > Houston/Texas geo-modifier check,discovered,390,8.4,0.45,37
+houston power washing,Discovered > Houston/Texas geo-modifier check,discovered,320,6.76,0.39,30
+pressure washing service houston,Discovered > Houston/Texas geo-modifier check,discovered,140,8.4,0.45,34
+soft wash houston,Discovered > Houston/Texas geo-modifier check,discovered,0,0,0,0
+house pressure washing houston,Discovered > Houston/Texas geo-modifier check,discovered,110,0,0,47
+roof washing houston,Discovered > Houston/Texas geo-modifier check,discovered,110,8.68,0.46,2
+patio cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,0,0,0,0
+parking lot cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,20,0,0,0
+exterior cleaning houston,Discovered > Houston/Texas geo-modifier check,discovered,20,0,0.86,0
+power washing katy tx,Discovered > Houston/Texas geo-modifier check,discovered,70,0,0.5,32
+power washing the woodlands,Discovered > Houston/Texas geo-modifier check,discovered,140,10.07,0.29,33
+power washing sugar land,Discovered > Houston/Texas geo-modifier check,discovered,90,5.78,0.83,11
+power washing spring tx,Discovered > Houston/Texas geo-modifier check,discovered,210,18.17,0.41,36
+power washing cypress tx,Discovered > Houston/Texas geo-modifier check,discovered,70,12.89,0.87,14
+pressure washing cypress,Discovered > Houston/Texas geo-modifier check,discovered,90,15.67,0.31,8
+pressure washing spring,Discovered > Houston/Texas geo-modifier check,discovered,260,0.63,0.38,8
+pressure washing sugar land tx,Discovered > Houston/Texas geo-modifier check,discovered,110,11.68,0.21,12
+pressure washing the woodlands tx,Discovered > Houston/Texas geo-modifier check,discovered,260,7.19,0.35,16
+pressure washing pearland tx,Discovered > Houston/Texas geo-modifier check,discovered,50,6.54,0.74,2
+pressure washing conroe tx,Discovered > Houston/Texas geo-modifier check,discovered,260,13.26,0.47,22
+pressure washing league city tx,Discovered > Houston/Texas geo-modifier check,discovered,70,8.35,0.81,12
+pressure washing atascocita,Discovered > Houston/Texas geo-modifier check,discovered,0,0,0,0
+pressure washing fulshear,Discovered > Houston/Texas geo-modifier check,discovered,20,0,0.64,0
+pressure washing rosenberg,Discovered > Houston/Texas geo-modifier check,discovered,10,0,0,0
+pressure washing magnolia tx,Discovered > Houston/Texas geo-modifier check,discovered,170,0,0.07,20
+pressure washing galveston,Discovered > Houston/Texas geo-modifier check,discovered,20,0,0.51,0
+pressure washing bellaire,Discovered > Houston/Texas geo-modifier check,discovered,20,0,0.64,0
+pressure washing clear lake,Discovered > Houston/Texas geo-modifier check,discovered,50,0,0.33,4
+pressure washing deer park,Discovered > Houston/Texas geo-modifier check,discovered,30,0,0.06,0
+pressure washing fort worth,Discovered > Houston/Texas geo-modifier check,discovered,140,11.32,0.63,13
+pressure washing texas,Discovered > Houston/Texas geo-modifier check,discovered,170,5.49,0.38,50
+how much does it cost to power wash a house,Discovered > researcher candidate check (missing-keyword test),discovered,720,2.66,0.47,3
+how much to power wash a house,Discovered > researcher candidate check (missing-keyword test),discovered,590,2.56,0.5,29
+how much does it cost to power wash a deck,Discovered > researcher candidate check (missing-keyword test),discovered,50,2.4,0.4,22
+cost to pressure wash driveway,Discovered > researcher candidate check (missing-keyword test),discovered,480,3.83,0.46,17
+cost to pressure wash house,Discovered > researcher candidate check (missing-keyword test),discovered,1300,3.56,0.58,22
+average cost to pressure wash a house,Discovered > researcher candidate check (missing-keyword test),discovered,590,2.4,0.46,33
+average cost of pressure washing,Discovered > researcher candidate check (missing-keyword test),discovered,140,0,0,23
+pressure washing cost calculator,Discovered > researcher candidate check (missing-keyword test),discovered,390,2.03,0.03,2
+pressure washing price list,Discovered > researcher candidate check (missing-keyword test),discovered,70,3.16,0.77,37
+roof cleaning prices,Discovered > researcher candidate check (missing-keyword test),discovered,390,5.3,0.54,0
+roof washing cost,Discovered > researcher candidate check (missing-keyword test),discovered,590,5.86,0.58,3
+house power washing cost,Discovered > researcher candidate check (missing-keyword test),discovered,210,4.01,0.54,25
+power washing rates,Discovered > researcher candidate check (missing-keyword test),discovered,170,2.05,0.94,5
+how much does it cost to pressure wash a roof,Discovered > researcher candidate check (missing-keyword test),discovered,70,4.23,0.22,16
+how much does it cost to clean a roof,Discovered > researcher candidate check (missing-keyword test),discovered,140,3.88,0.54,9
+soft wash vs power wash,Discovered > researcher candidate check (missing-keyword test),discovered,140,2.1,0.19,15
+can you pressure wash a roof,Discovered > researcher candidate check (missing-keyword test),discovered,140,5.08,0.18,2
+does pressure washing damage concrete,Discovered > researcher candidate check (missing-keyword test),discovered,90,0.25,0.03,7
+how often should you pressure wash your house,Discovered > researcher candidate check (missing-keyword test),discovered,320,4.18,0.03,50
+what is soft wash,Discovered > researcher candidate check (missing-keyword test),discovered,90,1.31,0.17,16
+pressure washing driveway cost,Discovered > researcher candidate check (missing-keyword test),discovered,390,3.46,0.47,14
+how much does house washing cost,Discovered > researcher candidate check (missing-keyword test),discovered,40,3.03,0.52,24
+concrete cleaning cost per square foot,Discovered > researcher candidate check (missing-keyword test),discovered,20,0,0.26,0
+house washing companies near me,Discovered > researcher candidate check (missing-keyword test),discovered,210,8.02,0.73,56
+exterior house washing near me,Discovered > researcher candidate check (missing-keyword test),discovered,480,6.89,0.41,18
+pressure washing driveway near me,Discovered > researcher candidate check (missing-keyword test),discovered,30,7.64,0.86,5
+power washing driveway near me,Discovered > researcher candidate check (missing-keyword test),discovered,20,10.15,0.98,0
+power wash house near me,Discovered > researcher candidate check (missing-keyword test),discovered,390,8.29,0.91,31
+pressure wash house near me,Discovered > researcher candidate check (missing-keyword test),discovered,390,7.3,0.9,35
+power washing house near me,Discovered > researcher candidate check (missing-keyword test),discovered,140,7.67,0.96,33
+house wash near me,Discovered > researcher candidate check (missing-keyword test),discovered,480,6.8,0.43,50
+home power washing near me,Discovered > researcher candidate check (missing-keyword test),discovered,480,8.63,0.96,38
+driveway pressure washing services,Discovered > researcher candidate check (missing-keyword test),discovered,210,7.67,0.15,46
+sidewalk power washing,Discovered > researcher candidate check (missing-keyword test),discovered,170,1.7,0.99,15
+brick pressure washing,Discovered > researcher candidate check (missing-keyword test),discovered,170,4.16,0.76,28
+siding power washing,Discovered > researcher candidate check (missing-keyword test),discovered,260,3.46,0.92,30
+home exterior cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,170,6.4,1,50
+exterior home cleaning,Discovered > researcher candidate check (missing-keyword test),discovered,1300,4.78,0.93,30
+exterior house cleaning services,Discovered > researcher candidate check (missing-keyword test),discovered,1000,7.51,0.41,10
+soft wash siding,Discovered > researcher candidate check (missing-keyword test),discovered,140,6.59,0.7,7
+roof wash,Discovered > researcher candidate check (missing-keyword test),discovered,1600,6.88,0.67,29
+pressure washing residential,Discovered > researcher candidate check (missing-keyword test),discovered,110,3.26,0.34,46
+pool deck cleaning near me,Discovered > researcher candidate check (missing-keyword test),discovered,90,5.76,0.49,0
+concrete cleaning company,Discovered > researcher candidate check (missing-keyword test),discovered,590,6.51,0.66,17
+deck staining,Discovered > researcher candidate check (missing-keyword test),discovered,22200,0.62,0.98,52
+fence staining,Discovered > researcher candidate check (missing-keyword test),discovered,9900,1.81,0.98,30
+soft washing roof,Discovered > researcher candidate check (missing-keyword test),discovered,90,6.96,0.57,7
