@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+/* Brand tokens from playbook Ch. 6.3–6.6. Flat colour only: no gradients, glows or blur. No white page backgrounds: the ground is dark.
+   The colonial figure in the logo sets the look: slab lettering, tracked capitals, stars and double rules. */
+@theme {
+  /* Dark ground with the colonial colours on top: navy, red and white only. */
+  --color-base: #0b1220;
+  --color-panel: #121b2e;
+  --color-navy: #1b2a49;
+  --color-navy-deep: #121d34;
+  --color-navy-mid: #8d98ad;
+  --color-navy-tint: #223050;
+  --color-snow: #f4f5f7;
+  --color-accent: #b22234;
+  --color-accent-dark: #911b2a;
+  --color-rose: #f0919b;
+  --color-ink: #d6dae3;
+  --color-muted: #98a1b3;
+  --color-line: #27334f;
+
+  --font-display: var(--font-slab), "Rockwell", Georgia, serif;
+  --font-sans: var(--font-source), "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-base);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-snow);
+    font-weight: 700;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-snow);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-snow);
+    color: var(--color-base);
+  }
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.375rem;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-dark);
+  }
+  .btn-secondary {
+    background: var(--color-snow);
+    color: var(--color-base);
+  }
+  .btn-secondary:hover {
+    background: #fff;
+  }
+  .btn-tertiary {
+    background: transparent;
+    color: var(--color-snow);
+    border-color: var(--color-snow);
+  }
+  .btn-tertiary:hover {
+    background: var(--color-navy-tint);
+  }
+  .btn-on-navy {
+    background: transparent;
+    color: var(--color-snow);
+    border-color: var(--color-snow);
+  }
+  .btn-on-navy:hover {
+    background: var(--color-snow);
+    color: var(--color-base);
+  }
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .h-hero {
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+  .h-page {
+    font-size: clamp(1.875rem, 1.35rem + 2vw, 2.625rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .h-section {
+    font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+    line-height: 1.12;
+  }
+  .h-card {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.2;
+  }
+  .lede {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  @media (min-width: 768px) {
+    .lede {
+      font-size: 1.3125rem;
+    }
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-snow);
+  }
+  /* A five-point star, as on the tracked tagline under the logo. */
+  .kicker::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+    background: currentColor;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+  .kicker-inverse {
+    color: var(--color-snow);
+  }
+  .tagline {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .text-link {
+    color: var(--color-snow);
+    text-decoration-color: var(--color-snow);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s;
+  }
+  .text-link:hover {
+    text-decoration-color: var(--color-snow);
+    text-decoration-thickness: 2px;
+  }
+  /* Double rule, as on colonial broadsides and ledgers. */
+  .card-top {
+    border-top: 6px double var(--color-snow);
+  }
+
+  /* Tap-button groups used by the quote form, scope pickers and filters. */
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1rem;
+    border: 2px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-panel);
+    color: var(--color-ink);
+    font-weight: 600;
+    text-align: center;
+    transition:
+      border-color 0.12s,
+      background-color 0.12s,
+      color 0.12s;
+  }
+  .choice:hover {
+    border-color: var(--color-snow);
+  }
+  .choice[aria-pressed="true"],
+  .choice[aria-checked="true"],
+  .choice[aria-selected="true"] {
+    border-color: var(--color-snow);
+    background: var(--color-snow);
+    color: var(--color-base);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 2px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-panel);
+    color: var(--color-snow);
+    font-size: 1rem;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-snow);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-rose);
+  }
+
+  .legal h2 {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    scroll-margin-top: 7rem;
+  }
+  .legal p,
+  .legal li {
+    margin-bottom: 0.75rem;
+  }
+  .legal ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .legal a {
+    color: var(--color-snow);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Photo hover used on service cards. Scale only; no filters or overlays. */
+.zoom-img img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.zoom-img:hover img {
+  transform: scale(1.035);
+}
