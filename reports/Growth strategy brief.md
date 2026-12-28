@@ -61,19 +61,19 @@ Window Genie and Window Hero also sell window cleaning, so they are not pure com
 
 | Job | Typical published price | Our draft price |
 |---|---|---|
-| House wash, one storey | $300–500 | $325–425 up to 2,500 sq ft |
-| House wash, two storeys | $400–700 | $475–595 |
+| House wash, one storey | $300–500 | $395–495 up to 2,500 sq ft |
+| House wash, two storeys | $400–700 | $595–750 |
 | Roof soft wash | $350–650 | $450–575 |
 | Two-car driveway | $150–250 | $195 |
 | Patio or pool deck | $150–300 | $150–275 |
 | Storefront entry and sidewalk | $150–350 a visit | By bid |
 | Restaurant exterior package | $300–600 a visit | By bid |
 
-The draft sits mid-market, which suits a brand selling reliability. Marketplace prices run lower: a whole-house wash averages $266 on Angi (second-hand). Pressure washing is taxable in Texas, up to 8.25%, so every quote must say "plus tax" or "tax included". Prices outside Houston have not been researched. The full card is in `drafts/chapter-3-service-menu-and-rate-card.md`.
+House wash prices were raised on 28 December and now sit at the upper end of the market, which suits a brand selling reliability but needs checking against real quotes. The other services sit mid-market. Marketplace prices run lower: a whole-house wash averages $266 on Angi (second-hand). Pressure washing is taxable in Texas, up to 8.25%, so every quote must say "plus tax" or "tax included". Prices outside Houston have not been researched. The full card is in `drafts/chapter-3-service-menu-and-rate-card.md`.
 
 ## The math to multi-million‡
 
-Assumptions: $400 average job; contractor paid 70%; 3% card fees; 250 working days. Before marketing, refunds, insurance and overhead.
+Assumptions: $400 average job; contractor paid 70%; 3% card fees; 250 working days. Before marketing, refunds, insurance and overhead. These are kept conservative on purpose: they do not count on the higher house wash prices holding.
 
 | Yearly sales | Jobs a year | Jobs a day | Left after contractor and card fees |
 |---|---|---|---|

@@ -57,20 +57,24 @@ The living-area breaks at 1,500, 2,500 and 4,000 sq ft match the tiers the fulle
 
 ## 3.3 Retail rate card (draft, before tax)
 
-The "contractor price to test" column is 70% of the proposed retail price, rounded to $5. It is the figure to try on recruiting calls. See 3.4 for why 70%.
+The "contractor price to test" column is 70% of the proposed retail price, rounded to $5, except house washing, which uses about 60% (updated 28 December, see the note under that table). It is the figure to try on recruiting calls. See 3.4 for why 70%.
 
 ### House washing
 
 | Tier | Published Houston range | Proposed price | Contractor price to test |
 | --- | --- | --- | --- |
-| 1 storey, under 1,500 sq ft | $300–400 | $325 | $230 |
-| 1 storey, 1,500–2,500 sq ft | $400–500 | $425 | $300 |
-| 1 storey, 2,500–4,000 sq ft | None found | $525 | $370 |
-| 2 storeys, up to 2,500 sq ft | $400–550 | $475 | $335 |
-| 2 storeys, 2,500–4,000 sq ft | $500–700 | $595 | $415 |
+| 1 storey, under 1,500 sq ft | $300–400 | $395 | $240 |
+| 1 storey, 1,500–2,500 sq ft | $400–500 | $495 | $300 |
+| 1 storey, 2,500–4,000 sq ft | None found | $595 | $360 |
+| 2 storeys, up to 2,500 sq ft | $400–550 | $595 | $360 |
+| 2 storeys, 2,500–4,000 sq ft | $500–700 | $750 | $450 |
 | 3 or more storeys, or over 4,000 sq ft | Custom | After photos | — |
 
-The $525 price for a large one-storey home is extrapolated from the tiers around it; no published list prices that tier.
+*House prices raised 28 December at Chris's request; George has not reviewed them.* The published ranges above come from one full Houston price list, and the two-storey prices now sit above it. Suds Soft Wash, near The Woodlands, publishes higher ranges: $350–610 for one storey and $500–910 for two. Check the new prices against real competitor quotes before using them.
+
+The $595 price for a large one-storey home is extrapolated from the tiers around it; no published list prices that tier.
+
+The contractor figures stay close to the earlier draft, so most of the increase is margin. About 60% is the bottom of the 60–80% range contractors report keeping, so expect some to ask for more.
 
 ### Roof cleaning
 
@@ -145,7 +149,7 @@ Commercial work is bid, not listed. Reference ranges from Houston sources, for G
 ## 3.4 Margin check
 
 - **Why 70%:** the only evidence on what insured, fully equipped subcontractors keep is a window-cleaning trade forum (60–80% of the job price). Comparable sell-and-subcontract brands keep 5–25%. Contractors complain most about brokers who leave them 33–60% of retail. A contractor price at 70% leaves a 30% spread, which is above what any comparable brand keeps, so expect some contractors to push back.
-- **What a job leaves:** a $425 house wash with the contractor at $300 leaves $125. Card fees of about 3% take $13 of that, before insurance and redo costs.
+- **What a job leaves:** a $495 house wash with the contractor at $300 leaves $195. Card fees of about 3% take $15 of that, before marketing, insurance and redo costs. If the contractor wants 70% ($345), about $135 is left.
 - **What it means for marketing:** research put a paid lead at roughly $50–100 per booked job. At these prices a paid lead uses most of the spread on a first job, so bundles, repeat bookings and organic traffic carry the margin.
 - **What to do with it:** on each recruiting call, ask what the contractor would charge for a 2,000 sq ft one-storey house wash and a 2-car driveway. If most answers land above $300 and $135, raise retail or accept a thinner spread before the site quotes anyone.
 

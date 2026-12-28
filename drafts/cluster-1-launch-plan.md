@@ -50,14 +50,14 @@ Measured search demand is only about 800 core searches a month across all four. 
 
 Do not promise volume or same-day pay on the call. Neither is settled.
 
-**What their answer means** (one-storey house wash at our $425 draft price, after 3% card fees, before marketing)
+**What their answer means** (one-storey house wash at our $495 draft price, after 3% card fees, before marketing)
 
 | Contractor asks | We keep | Read |
 |---|---|---|
-| $255 (60%) | $157 | Strong |
-| $300 (about 70%) | $112 | The plan as drafted |
-| $340 (80%) | $72 | Only works on free leads or bundles |
-| $375 or more | $37 or less | Raise our price or walk away |
+| $300 (about 60%) | $180 | The plan as drafted |
+| $345 (about 70%) | $135 | Still workable |
+| $395 (about 80%) | $85 | Only works on free leads or bundles |
+| $430 or more | $50 or less | Raise our price or walk away |
 
 ## Week 1: competitor prices
 
@@ -85,7 +85,7 @@ Question 5 could lead to a steady source of house and driveway jobs. Hold off on
 
 ## Opening offer to test
 
-**House wash plus two-car driveway: $600 plus tax** (one-storey, 1,500–2,500 sq ft). That is $425 plus $195 with about 10% off the driveway. If the contractor takes $435 we keep about $147, against $112 on the house wash alone, from the same lead.
+**House wash plus two-car driveway: $670 plus tax** (one-storey, 1,500–2,500 sq ft). That is $495 plus $195 with about 10% off the driveway. If the contractor takes $435 we keep about $215, against $180 on the house wash alone, from the same lead.
 
 ## Before the first paid job
 
