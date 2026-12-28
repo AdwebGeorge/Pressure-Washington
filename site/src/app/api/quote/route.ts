@@ -1,58 +1,46 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { list, notifyOwners, quoteEmail, record, text } from "@/lib/notify";
 
-// Receives quote and bid requests from /get-your-price and /commercial.
-// TODO (Christian): create the lead in the dashboard, notify George by text and email,
-// and send the first text only when consent.service is true.
-
-type Payload = {
-  mode?: "home" | "bid";
-  services?: string[];
-  contact?: {
-    name?: string;
-    company?: string;
-    phone?: string;
-    email?: string;
-    address?: string;
-    timing?: string;
-    website?: string;
-  };
-  consent?: { service?: boolean; review?: boolean; serviceText?: string; reviewText?: string; shownAt?: string };
-};
+// Receives quote and bid requests from /get-your-price and /commercial and emails them to the owners.
+// TODO (Christian): also create the lead in the dashboard, text George, and send the customer's
+// first text only when consent.service is true.
 
 export async function POST(req: NextRequest) {
-  let body: Payload;
+  let body: Record<string, unknown>;
   try {
-    body = (await req.json()) as Payload;
+    body = record(await req.json());
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request" }, { status: 400 });
   }
 
+  const c = record(body.contact);
   // Honeypot: bots fill the hidden field. Answer as if it worked and drop the request.
-  if (body.contact?.website) return NextResponse.json({ ok: true });
+  if (text(c.website)) return NextResponse.json({ ok: true });
 
-  const c = body.contact ?? {};
   const missing = [
-    !body.services?.length && "services",
-    !c.name?.trim() && "name",
-    (c.phone ?? "").replace(/\D/g, "").length < 10 && "phone",
-    !c.address?.trim() && "address",
+    !list(body.services).length && "services",
+    !text(c.name) && "name",
+    text(c.phone).replace(/\D/g, "").length < 10 && "phone",
+    !text(c.address) && "address",
   ].filter(Boolean);
   if (missing.length) return NextResponse.json({ ok: false, missing }, { status: 422 });
 
-  // Consent record kept with every submission (quote-form spec, section 2): checkbox states,
+  // Consent record kept with every submission (quote-form spec, section 2): checkbox state,
   // the exact wording shown, a timestamp and the IP address. Keep for at least five years.
-  const consentRecord = {
-    service: Boolean(body.consent?.service),
-    review: Boolean(body.consent?.review),
-    serviceText: body.consent?.serviceText,
-    reviewText: body.consent?.reviewText,
-    shownAt: body.consent?.shownAt,
-    receivedAt: new Date().toISOString(),
-    ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
-  };
+  // Until there is a dashboard, the notification email is the only copy.
+  const consent = record(body.consent);
+  const sent = await notifyOwners(
+    quoteEmail(body, {
+      service: consent.service === true,
+      serviceText: text(consent.serviceText, 1000),
+      shownAt: text(consent.shownAt, 40),
+      receivedAt: new Date().toISOString(),
+      ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
+    }),
+  );
 
-  // Logs no contact details. Store the full payload and consentRecord in the dashboard instead.
-  console.log("[quote]", JSON.stringify({ mode: body.mode, services: body.services, consentService: consentRecord.service, consentReview: consentRecord.review }));
-
+  // No contact details in logs.
+  console.log("[quote]", JSON.stringify({ mode: body.mode === "bid" ? "bid" : "home", sent }));
+  if (!sent) return NextResponse.json({ ok: false, error: "Not delivered" }, { status: 502 });
   return NextResponse.json({ ok: true });
 }
