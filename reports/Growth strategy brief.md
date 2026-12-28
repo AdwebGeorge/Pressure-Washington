@@ -97,7 +97,7 @@ At $50–100 of paid marketing per booked job, that $108 per job falls to $8–5
 | 3. Copy it, $1M to $5M | Rest of Houston, then a second Texas metro with a local manager | The second area reaches the first area's margin |
 | 4. Expand, $5M+ | More metros, acquisitions or franchising | Decide from real numbers |
 
-The stage gates are judgment, not benchmarks. Stage 1 differs from the 11 December decision to launch across all of Texas. City pages can still be published statewide. The advice is to concentrate recruiting, ads and reviews in one area, because a sold job with no contractor becomes a refund and a bad review. The trade-off is that this cluster has only about 15% of the metro's measured search demand.
+The stage gates are judgment, not benchmarks. **Update, 28 December:** Chris chose the one-cluster start; George still needs to agree. The working plan is in `drafts/cluster-1-launch-plan.md`. Stage 1 differs from the 11 December decision to launch across all of Texas. City pages can still be published statewide. The advice is to concentrate recruiting, ads and reviews in one area, because a sold job with no contractor becomes a refund and a bad review. The trade-off is that this cluster has only about 15% of the metro's measured search demand.
 
 ## Brand
 
