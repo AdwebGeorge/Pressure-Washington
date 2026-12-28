@@ -107,7 +107,7 @@ The stage gates are judgment, not benchmarks. **Update, 28 December:** Chris cho
 ## Fix before launch
 
 1. **Name.** "Pressure Washingtons LLC" was registered in Texas on 10 November 2026, and a licensed contractor uses our exact name in Washington state. No federal trademark filing was found. See a trademark attorney before spending on branding.
-2. **Domain.** The site is set to `pressurewashington.com`. That domain is registered and was showing a parking page on 8 December. Confirm whether one of us owns it. `pressurewashingtontx.com` and `thewrightwaytowash.com` showed as available on 28 December.
+2. **Domain: settled.** Chris owns `pressurewashington.com` (GoDaddy auction won 10 October 2026, transferred 17 October). It is still parked and needs to point at the site. Owning it does not by itself create trademark rights.
 3. **Subcontracting.** The plan is never to mention it. Comparable brands disclose it, rivals advertise against it, and a direct customer question needs a truthful answer. Ask the attorney about disclosure, contractor status and the no-show fine.
 4. **Contractor prices.** The 70% rate is a guess. Everything in the math section depends on it.
 5. **Insurance.** Confirm that roof and height work is covered.

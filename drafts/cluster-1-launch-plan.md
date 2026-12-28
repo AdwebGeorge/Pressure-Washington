@@ -91,7 +91,8 @@ Question 5 could lead to a steady source of house and driveway jobs. Hold off on
 
 - [ ] George agrees to the one-cluster start
 - [ ] Trademark attorney consulted on the name
-- [ ] Domain ownership confirmed
+- [x] Domain ownership confirmed (Chris, transferred 17 October 2026)
+- [ ] Domain pointed at the site
 - [ ] Company formed, partner agreement signed
 - [ ] Our own insurance in place
 - [ ] Contractor agreement and customer terms reviewed by the attorney, including how subcontractors are disclosed
