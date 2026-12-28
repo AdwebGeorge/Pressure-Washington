@@ -71,7 +71,7 @@ Also search "pressure washing" in Google Maps from each of the four areas. Write
 
 **Goal:** five conversations, two requests for a bid.
 
-Start with HOA management companies, since one often runs many neighbourhoods. The state register at [hoa.texas.gov](https://www.hoa.texas.gov/) lists each association's certificate. Then try small retail centres and restaurants.
+Start with HOA management companies, since one often runs many neighbourhoods. The state register at [hoa.texas.gov](https://www.hoa.texas.gov/) lists each association's certificate. The 297 entries in our ZIPs are in `research_notes/cluster-1-hoa-list.csv` (pulled 28 December; a few names repeat), each with a link to the certificate. That certificate is where to look for the management company; the list itself does not include it. Then try small retail centres and restaurants.
 
 **Questions to ask**
 
