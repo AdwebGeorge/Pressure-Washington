@@ -66,8 +66,8 @@ export default function PressureDial() {
         </p>
         <p className="mx-auto mt-1 max-w-[34ch] text-center text-ink/80">{zone.body}</p>
 
-        <label htmlFor="pressure" className="sr-only">
-          Pressure
+        <label htmlFor="pressure" className="mt-6 block text-center font-bold text-navy">
+          Slide this bar, or press a button below it
         </label>
         <input
           id="pressure"
@@ -76,7 +76,7 @@ export default function PressureDial() {
           max={100}
           value={value}
           onChange={(e) => setValue(Number(e.target.value))}
-          className="mt-6 w-full accent-navy"
+          className="mt-2 w-full accent-navy"
           aria-valuetext={zone.method}
         />
         <div className="mt-4 grid grid-cols-3 gap-2">
@@ -95,7 +95,7 @@ export default function PressureDial() {
       </div>
 
       <div>
-        <h2 className="h-section">Turn the dial. Watch what it does to each surface.</h2>
+        <h2 className="h-section">See what pressure does to each surface</h2>
         <p className="mt-4 text-ink/85">
           This is the difference between a soft wash and a pressure wash. Each surface has a pressure it cleans well at, and a point where it starts to get damaged.
         </p>

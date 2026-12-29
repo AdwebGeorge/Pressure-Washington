@@ -4,6 +4,7 @@ import { pageScripts } from "@/scene/scripts";
 export default function NotFound() {
   return (
     <SceneHero
+      wash="deck"
       script={pageScripts.lost}
       poster="/scenes/deck-cleaning.jpg"
       alt="A 3D model of a back yard with a weathered deck"

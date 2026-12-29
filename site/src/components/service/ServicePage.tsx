@@ -21,6 +21,9 @@ export function serviceMetadata(slug: string) {
   };
 }
 
+// The part of each scene a visitor can wash by hand. Gutters are cleared, not washed, so there is none.
+const HANDS: Record<string, string | undefined> = { house: "house", roof: "roof", driveway: "driveway", fence: "fence", deck: "deck", patio: "patio" };
+
 export default function ServicePage({ slug }: { slug: string }) {
   const s = getService(slug);
   const related = s.related.map(getService);
@@ -43,13 +46,13 @@ export default function ServicePage({ slug }: { slug: string }) {
         script={serviceScripts[s.formKey]!}
         poster={`/scenes/${s.slug}.jpg`}
         alt={`${s.name}, shown on a 3D model of a house`}
-        hint={s.formKey === "gutters" ? undefined : "Drag to wash it yourself"}
+        wash={HANDS[s.formKey]}
         crumbs={[{ href: `/${s.slug}`, label: s.name }]}
         title={s.h1}
         lead={s.lead}
       >
         {s.process.map((p, i) => (
-          <FilmCard key={p.title} shot={`step-${i + 1}`} right={i % 2 === 1} title={p.title}>
+          <FilmCard key={p.title} shot={`step-${i + 1}`} first={i === 0} right={i % 2 === 1} title={p.title}>
             <p>{p.body}</p>
           </FilmCard>
         ))}

@@ -19,12 +19,13 @@ export type Film = {
 type Options = {
   root: HTMLElement; // holds the sticky stage and the sections marked data-shot
   host: HTMLElement; // the canvas goes in here
+  guide: HTMLElement | null; // the hand that shows how to wash, moved with the idle jet
   script: FilmScript;
   onReady: () => void;
   onTouched: () => void;
 };
 
-export function startFilm({ root, host, script, onReady, onTouched }: Options): Film | null {
+export function startFilm({ root, host, guide, script, onReady, onTouched }: Options): Film | null {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "display:block;width:100%;height:100%";
@@ -263,6 +264,7 @@ export function startFilm({ root, host, script, onReady, onTouched }: Options): 
 
     const t = U.time.value;
     const hand = now - handAt < 420;
+    let showing = false;
     if (hand) jet.want = 1;
     else if (auto) {
       const [w, q] = auto as [Washer, number];
@@ -272,16 +274,24 @@ export function startFilm({ root, host, script, onReady, onTouched }: Options): 
       // Before anyone touches it he starts by himself, so the first screen explains itself.
       const { on, u, v } = shot.idle;
       const w = set.leads[on];
-      const su = u[0] + (u[1] - u[0]) * (0.5 + 0.5 * Math.sin(t * 0.7));
-      const sv = v[0] + (v[1] - v[0]) * (0.5 + 0.5 * Math.sin(t * 1.3));
+      const su = u[0] + (u[1] - u[0]) * (0.5 + 0.5 * Math.sin(t * 1.5));
+      const sv = v[0] + (v[1] - v[0]) * (0.5 + 0.5 * Math.sin(t * 0.4));
       sweep(w, su, sv);
       jet.want = 1;
+      showing = handAllowed();
       idleT += dt;
       if (idleT > 0.05 && t > 0.5) {
         idleT = 0;
         k.spot(w, su, sv, 0.7, 0.4);
       }
     } else jet.want = 0;
+    if (guide) {
+      guide.style.opacity = showing ? "1" : "0";
+      if (showing) {
+        tmp.copy(jet.goal).project(cam);
+        guide.style.transform = `translate(${(tmp.x + 1) * 0.5 * W}px, ${(1 - tmp.y) * 0.5 * H}px)`;
+      }
+    }
     crew(dt, now);
     k.flow(calm ? 0.016 : dt);
 

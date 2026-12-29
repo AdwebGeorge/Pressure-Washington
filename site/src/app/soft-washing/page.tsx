@@ -68,13 +68,13 @@ export default function SoftWashing() {
         script={softScript}
         poster="/scenes/soft-washing.jpg"
         alt="A 3D model of a house being soft washed"
-        hint="Drag to wash it yourself"
+        wash="house"
         crumbs={[{ href: "/soft-washing", label: "Soft washing" }]}
         title="Soft washing lets the cleaner do the work"
         lead="A soft wash cleans siding and roofs with a cleaning solution instead of a blast of water. It's how we wash every house and every roof, and why your siding and shingles come out clean, not damaged."
       >
         {steps.map((s, i) => (
-          <FilmCard key={s.t} shot={`step-${i + 1}`} right={i % 2 === 1} title={s.t}>
+          <FilmCard key={s.t} shot={`step-${i + 1}`} first={i === 0} right={i % 2 === 1} title={s.t}>
             <p>{s.b}</p>
           </FilmCard>
         ))}

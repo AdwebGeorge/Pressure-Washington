@@ -12,9 +12,9 @@ export default function PriceFactors({ services }: { services: Slim[] }) {
   const s = services.find((x) => x.slug === slug) ?? services[0];
   return (
     <div>
-      <div role="tablist" aria-label="Service" className="flex gap-2 overflow-x-auto pb-2">
+      <div role="tablist" aria-label="Service" className="flex flex-wrap gap-2">
         {services.map((x) => (
-          <button key={x.slug} type="button" role="tab" aria-selected={x.slug === slug} onClick={() => setSlug(x.slug)} className="choice shrink-0 whitespace-nowrap px-4 text-[0.95rem]">
+          <button key={x.slug} type="button" role="tab" aria-selected={x.slug === slug} onClick={() => setSlug(x.slug)} className="choice px-4 text-[0.95rem]">
             {x.name}
           </button>
         ))}

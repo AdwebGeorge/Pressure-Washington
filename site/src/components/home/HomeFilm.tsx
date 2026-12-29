@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Film, { type FilmHandle } from "../Film";
+import Icon from "../Icon";
 import { FilmCard, HeroCopy } from "../SceneHero";
 import { homeScript } from "@/scene/scripts";
 
@@ -41,11 +42,10 @@ export default function HomeFilm() {
       initialPicked={START}
       poster="/scenes/home.jpg"
       label="A Texas house with a grimy front, and a Pressure Washington crew member washing it"
-      hint="Drag across the house to wash it"
     >
-      <HeroCopy title="The Wright way to wash" lead="Algae, rust and years of Houston weather, washed off your house, roof and driveway. You know the price before we start." />
+      <HeroCopy title="The Wright way to wash" lead="Algae, rust and years of Houston weather, washed off your house, roof and driveway. You know the price before we start." wash="house" watch />
       {stops.map((s, i) => (
-        <FilmCard key={s.shot} shot={s.shot} long right={i % 2 === 1} title={s.title}>
+        <FilmCard key={s.shot} shot={s.shot} long first={i === 0} right={i % 2 === 1} title={s.title}>
           <p>{s.body}</p>
           <Link href={s.href} className="text-link mt-3 inline-block">
             {s.link}
@@ -57,10 +57,11 @@ export default function HomeFilm() {
         <div className="film-card">
           <div data-solid>
             <h2 className="h-card lg:text-[2.5rem]">What needs washing?</h2>
-            <p className="mt-2">Tap a surface and watch it come clean.</p>
+            <p className="mt-2">Press each one you need. Press it again to take it off.</p>
             <div className="my-4 grid grid-cols-2 gap-2.5">
               {surfaces.map((s) => (
-                <button key={s.shot} type="button" aria-pressed={picked.includes(s.shot)} onClick={() => toggle(s.shot)} className="choice">
+                <button key={s.shot} type="button" aria-pressed={picked.includes(s.shot)} onClick={() => toggle(s.shot)} className="choice justify-start">
+                  <span className="choice-box">{picked.includes(s.shot) ? <Icon name="check" className="size-5" strokeWidth={3.4} /> : null}</span>
                   {s.label}
                 </button>
               ))}

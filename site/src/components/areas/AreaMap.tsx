@@ -36,6 +36,7 @@ export default function AreaMap() {
           <p className="mt-3 max-lg:hidden">We&apos;re washing one corner of Houston first, so crews stay close and turn up on the day you picked.</p>
         </div>
         <div data-solid className="w-full max-w-[30rem] rounded-[4px] bg-white p-4 shadow-[0_18px_40px_rgba(12,25,48,.22)] lg:p-7">
+          <p className="mb-3 font-bold text-navy">Press a town to see us wash it.</p>
           <div className="grid grid-cols-2 gap-2" role="group" aria-label="Fly to a town">
             {towns.map((t) => (
               <button key={t.key} type="button" aria-pressed={town === t.key} onClick={() => { setAnswer(null); go(town === t.key ? null : t.key); }} className="choice px-2">

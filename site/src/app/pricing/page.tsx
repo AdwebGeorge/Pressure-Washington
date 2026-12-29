@@ -50,6 +50,7 @@ export default function Pricing() {
   return (
     <>
       <SceneHero
+        wash="driveway"
         script={pageScripts.pricing}
         poster="/scenes/pricing.jpg"
         alt="A 3D model of a house and its driveway, waiting to be washed"

@@ -51,6 +51,7 @@ export default function Commercial() {
         }}
       />
       <SceneHero
+        wash="sidewalk"
         script={commercialScript}
         poster="/scenes/commercial.jpg"
         alt="A 3D model of a row of brick shops with a dirty sidewalk"

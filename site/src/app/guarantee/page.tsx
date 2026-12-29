@@ -24,6 +24,7 @@ export default function Guarantee() {
   return (
     <>
       <SceneHero
+        wash="house"
         script={pageScripts.guarantee}
         poster="/scenes/guarantee.jpg"
         alt="A Pressure Washington crew member washing the front of a house"
