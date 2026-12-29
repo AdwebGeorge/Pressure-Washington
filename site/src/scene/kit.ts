@@ -1,7 +1,7 @@
 import * as T from "three";
-import shapes from "./figure-shapes.json";
+import { createWorker } from "./worker";
 
-// Shared parts for every 3D set: light, sky, washable surfaces, planting, the man from the logo and his water.
+// Shared parts for every 3D set: light, sky, washable surfaces, planting, the crew member and his water.
 
 export type Surface = "siding" | "roof" | "concrete" | "wood" | "gutter";
 export type Washer = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial> & {
@@ -412,28 +412,15 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     scene.add(f);
   }
 
-  // ---------- The man from the logo: a navy cut-out on a white backing ----------
+  // ---------- The crew member and his machine ----------
+  // `man` is the spot a shot puts them on: the machine stands near its origin and he stands beside it.
   const man = new T.Group();
-  {
-    const toShapes = (d: number[][][][]) =>
-      d.map((rings) => {
-        const s = new T.Shape(rings[0].map(([x, y]) => new T.Vector2(x, y)));
-        s.holes = rings.slice(1).map((h) => new T.Path(h.map(([x, y]) => new T.Vector2(x, y))));
-        return s;
-      });
-    const cut = (d: number[][][][], depth: number, color: number, z: number, roughness: number) => {
-      const g = new T.ExtrudeGeometry(toShapes(d), { depth, bevelEnabled: true, bevelSize: 2, bevelThickness: 7, bevelSegments: 2 });
-      const m = new T.Mesh(g, std({ color, roughness }));
-      m.position.z = z;
-      m.castShadow = m.receiveShadow = true;
-      man.add(m);
-    };
-    cut(shapes.mark, 16, 0x1f3a6e, 14, 0.42);
-    cut(shapes.mark, 16, 0x1f3a6e, -30, 0.42);
-    cut(shapes.back, 18, 0xffffff, -9, 0.55);
-    man.scale.setScalar(0.0036);
-    scene.add(man);
-  }
+  const worker = createWorker(tex, face);
+  worker.root.position.x = 1.75;
+  worker.root.scale.setScalar(1.36);
+  worker.machine.position.set(-0.95, 0, 0.1);
+  man.add(worker.root);
+  scene.add(man);
 
   // ---------- Water: a tight stream that opens into a fan, and mist where it lands ----------
   const N = window.innerWidth < 700 ? 1300 : 2600;
@@ -467,7 +454,7 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     jet.at.lerp(jet.goal, Math.min(1, dt * 14));
     water.visible = jet.on > 0.02;
     if (!water.visible) return;
-    const a = man.localToWorld(nozzle.set(916, 836, 0));
+    const a = worker.muzzle(nozzle);
     const b = jet.at;
     const n = jet.normal;
     const d = a.distanceTo(b);
@@ -507,7 +494,7 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
   }
 
   return {
-    scene, U, washers, glow, man, jet, pointScale, face, label, setDusk, flow, spot, clearSpots,
+    scene, U, washers, glow, man, worker, jet, pointScale, face, label, setDusk, flow, spot, clearSpots,
     tex, lap, shingle, slab, planks, brick, std, solid, box, washable, flat,
     glass, windowUnit, leaf, oak, shrub, lawn, grass, treeline, neighbour, fence, flag,
   };

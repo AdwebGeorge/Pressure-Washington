@@ -45,7 +45,7 @@ export function startFilm({ root, host, script, onReady, onTouched }: Options): 
   const cam = new T.PerspectiveCamera(36, 1, 0.1, 400);
   const k = createKit(scene, script);
   const set: SceneSet = SETS[script.set](k);
-  const { jet, man, washers, U } = k;
+  const { jet, man, worker, washers, U } = k;
   const sections = [...root.querySelectorAll<HTMLElement>("[data-shot]")];
   const gauges = sections.map((s) => s.querySelector<HTMLElement>("[data-gauge]"));
   const shots = sections.map((s) => script.shots[s.dataset.shot!]);
@@ -149,9 +149,9 @@ export function startFilm({ root, host, script, onReady, onTouched }: Options): 
       man.position.x += (mx - man.position.x) * ease3;
       man.position.z += (mz - man.position.z) * ease3;
       man.rotation.y += (my - man.rotation.y) * ease3;
-      man.position.y = 0.05;
+      man.position.y = 0;
     } else {
-      man.position.set(mx, 0.12 + (script.ground ?? 0) + Math.abs(Math.sin(at * Math.PI * 3)) * (Math.hypot(A[0] - B[0], A[1] - B[1]) > 0.5 && !calm ? 0.22 : 0), mz);
+      man.position.set(mx, script.ground ?? 0, mz);
       man.rotation.y = my;
     }
     if (Math.abs(man.position.x + man.position.z + man.rotation.y - before) > 1e-4) dirty = true;
@@ -169,6 +169,32 @@ export function startFilm({ root, host, script, onReady, onTouched }: Options): 
     cam.lookAt(cl);
     cam.setViewOffset(W, H, off.x * W, off.y * H, W, H);
     cam.updateProjectionMatrix();
+  }
+
+  // ---------- The crew member: walks when his spot moves, otherwise faces what he's washing ----------
+  const lastSpot = V(1e9);
+  const travel = V();
+  const target = V();
+  const house = V();
+  let shadowAt = 0;
+  let stance = 0;
+  function crew(dt: number, now: number) {
+    man.updateMatrixWorld(true);
+    const here = worker.root.getWorldPosition(tmp);
+    travel.subVectors(here, lastSpot);
+    if (lastSpot.x > 1e8 || travel.length() > 3) travel.set(0, 0, 0);
+    lastSpot.copy(here);
+    house.set(here.x + 0.6, here.y, here.z - 5);
+    worker.root.worldToLocal(house);
+    const size = worker.root.scale.x;
+    travel.applyAxisAngle(V(0, 1, 0), -man.rotation.y).divideScalar(size);
+    worker.root.worldToLocal(target.copy(jet.at));
+    worker.pose(dt, U.time.value, jet.want ? target : null, travel, Math.atan2(house.x, house.z), calm);
+    if (Math.abs(worker.stance() - stance) > 0.05 && now - shadowAt > 90) {
+      stance = worker.stance();
+      shadowAt = now;
+      dirty = true;
+    }
   }
 
   // ---------- Frame ----------
@@ -256,6 +282,7 @@ export function startFilm({ root, host, script, onReady, onTouched }: Options): 
         k.spot(w, su, sv, 0.7, 0.4);
       }
     } else jet.want = 0;
+    crew(dt, now);
     k.flow(calm ? 0.016 : dt);
 
     const e = (focus ? script.extras?.[focus]?.dusk : shot.dusk) ? 1 : 0;
