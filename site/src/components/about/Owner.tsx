@@ -14,7 +14,7 @@ export default function Owner({ short = false }: { short?: boolean }) {
           </figcaption>
         </figure>
         <div>
-          <h2 className="h-page max-w-[15em]">{short ? "The Wright in the Wright way to wash" : "The name picked itself"}</h2>
+          <h2 className="h-page max-w-[15em]">{short ? "A Wright, and a bit of Washington" : "The name picked itself"}</h2>
           <div className="lede mt-6 grid max-w-[38em] gap-5">
             <p>George Wright has been called George Washington his whole life, so when he started a pressure washing company, the name picked itself.</p>
             {short ? null : <p>The joke ends there.</p>}
@@ -22,11 +22,14 @@ export default function Owner({ short = false }: { short?: boolean }) {
               George built Pressure Washington on a simple idea: say what you&apos;ll do, then do it.
               {short ? null : " Every job comes with a fixed price before the crew arrives, an insured crew, and a 7-day guarantee: if anything isn't right, it gets redone free."}
             </p>
+            {short ? (
+              <p>The Washington is family. Family research traces co-owner Christian Guevara&apos;s line back to George Washington&apos;s great-grandfather, which makes him a distant cousin of the first president.</p>
+            ) : null}
             {short ? null : <p className="font-display text-[1.375rem] text-navy md:text-[1.75rem]">That&apos;s the Wright way to wash.</p>}
           </div>
           {short ? (
             <Link href="/about" className="text-link mt-8 inline-block">
-              More about us
+              See the family tree
             </Link>
           ) : null}
         </div>
