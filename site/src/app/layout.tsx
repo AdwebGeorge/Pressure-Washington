@@ -22,15 +22,19 @@ const libre = Libre_Franklin({
   display: "swap",
 });
 
+// Link previews need images from an address that is live now. Vercel sets this to the real domain once it is connected.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(host ? `https://${host}` : site.url),
   title: {
-    default: "Pressure Washing Services: Fixed Price, Guaranteed | Pressure Washington",
+    default: "Southeast Houston Pressure Washing | Pressure Washington",
     template: "%s",
   },
   description:
-    "Your local pressure washing company. House washing, roof cleaning, driveways, decks, patios and gutters at a fixed price, with insured crews and a 7-day redo guarantee.",
+    "House, roof and driveway washing in Pearland, Friendswood, League City and Clear Lake. One fixed price the same day, and a free redo within 7 days.",
   openGraph: { siteName: site.name, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

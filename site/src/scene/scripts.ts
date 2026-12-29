@@ -48,7 +48,7 @@ export const homeScript: FilmScript = {
     roof: { view: [[-9.5, 8.6, 14], [-1.5, 4.4, -2]], man: [-4.6, 3.7, 0.1], shift: RIGHT, wash: "roof" },
     drive: { view: [[13.5, 6.8, 19.5], [4.6, 0.4, 6.5]], phone: [[12.5, 7.4, 21], [3.4, 0.4, 6]], man: [-1.6, 8.6, 0.5], shift: LEFT, wash: "drive" },
     fence: { view: [[-12.2, 2.5, 15.5], [-12.8, 2, -1]], phone: [[-14, 2.5, 15.5], [-13.4, 2, -1]], man: [-10.6, 5.2, Math.PI - 0.3], shift: RIGHT, wash: "fence" },
-    job: { view: [[2, 5.2, 29], [1, 3, 0]], man: [-2.6, 10.6, 0.25], shift: -0.17, phoneLift: 0.25, picker: true, hands: true, dusk: true },
+    job: { view: [[2, 5.2, 29], [1, 3, 0]], man: [-2.6, 10.6, 0.25], shift: -0.17, phoneLift: 0.25, picker: true, hands: true },
   },
 };
 

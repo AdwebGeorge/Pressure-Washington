@@ -11,6 +11,10 @@ const SETS = { front: frontYard, back: backYard, shops: shopRow, towns: townMode
 export type Film = {
   /** Which surfaces are clean on a shot that hands control to the page. */
   setPicked: (groups: string[]) => void;
+  /** Run the wash on these surfaces again, from dirty to clean. */
+  rewash: (groups: string[]) => void;
+  /** Put all the dirt back, for a visitor to wash off. */
+  soil: () => void;
   /** Jump the camera to one of the script's `extras`, or back to the scroll position. */
   setFocus: (key: string | null) => void;
   dispose: () => void;
@@ -318,6 +322,13 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
 
   return {
     setPicked: (g) => (picked = new Set(g)),
+    rewash(groups) {
+      for (const w of washers) if (groups.includes(w.userData.group)) w.userData.wipe = 0;
+    },
+    soil() {
+      picked = new Set();
+      k.clearSpots();
+    },
     setFocus: (key) => (focus = key),
     dispose() {
       if (stopped) return;

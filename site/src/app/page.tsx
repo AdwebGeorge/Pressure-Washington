@@ -9,9 +9,9 @@ import { navServices } from "@/lib/services";
 import { cardWording } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pressure Washing Services: Fixed Price, Guaranteed | Pressure Washington",
+  title: "Southeast Houston Pressure Washing | Pressure Washington",
   description:
-    "Your local pressure washing company. House washing, roof cleaning, driveways, decks, patios and gutters at a fixed price, with insured crews and a 7-day redo guarantee. Get your price today.",
+    "House, roof and driveway washing in Pearland, Friendswood, League City and Clear Lake. One fixed price the same day, and a free redo within 7 days.",
   alternates: { canonical: "/" },
 };
 

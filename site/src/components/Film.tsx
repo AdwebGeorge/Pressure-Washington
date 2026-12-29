@@ -6,7 +6,7 @@ import type { Film as Running } from "@/scene/film";
 import type { FilmScript } from "@/scene/scripts";
 import { FilmState } from "./FilmTry";
 
-export type FilmHandle = Pick<Running, "setPicked" | "setFocus">;
+export type FilmHandle = Pick<Running, "setPicked" | "setFocus" | "rewash" | "soil">;
 
 type Props = {
   script: FilmScript;
@@ -34,6 +34,13 @@ export default function Film({ script, poster, label, initialPicked, ref, childr
     setPicked(g) {
       pending.current.picked = g;
       film.current?.setPicked(g);
+    },
+    rewash(g) {
+      film.current?.rewash(g);
+    },
+    soil() {
+      pending.current.picked = [];
+      film.current?.soil();
     },
     setFocus(k) {
       pending.current.focus = k;

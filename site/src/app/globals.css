@@ -23,6 +23,8 @@
   --header: 4.125rem;
   --bar: 4.25rem;
   --stage: calc(100svh - var(--header) - var(--bar));
+  /* The scene itself also fills the space left when a phone browser tucks its address bar away. */
+  --stage-tall: calc(100lvh - var(--header) - var(--bar));
   --gutter: max(4vw, 1.25rem);
 }
 @media (min-width: 768px) {
@@ -327,18 +329,19 @@ h3 {
 /* ---------- 3D film: a sticky stage with the copy scrolling over it ---------- */
 .film {
   position: relative;
+  min-height: var(--stage-tall);
   touch-action: pan-y;
   background: #cfe3ee;
 }
 .film-stage {
   position: sticky;
   top: var(--header);
-  height: var(--stage);
+  height: var(--stage-tall);
   overflow: hidden;
 }
 .film-copy {
   position: relative;
-  margin-top: calc(-1 * var(--stage));
+  margin-top: calc(-1 * var(--stage-tall));
 }
 .film-hero {
   min-height: var(--stage);
@@ -475,6 +478,10 @@ h3 {
   }
   .film-card > div {
     max-width: none;
+  }
+  /* The last card is all buttons, so it sits right above the bar and leaves the house in view. */
+  .film-card-low {
+    padding-bottom: 1rem;
   }
   .film-hero .lede {
     font-size: 1.0625rem;
