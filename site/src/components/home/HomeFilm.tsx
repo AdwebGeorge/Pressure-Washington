@@ -98,7 +98,7 @@ export default function HomeFilm() {
             <p className="mb-4 font-semibold text-navy max-md:sr-only" aria-live="polite">
               {list ? `Your ${list}. ${nouns.length > 1 ? "One visit, one price." : "One price."}` : "Nothing picked yet."}
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Link href={chosen.length ? `/get-your-price?services=${chosen.map((s) => s.key).join(",")}` : "/get-your-price"} className="btn btn-primary max-md:px-4">
                 Get my price
               </Link>
