@@ -74,8 +74,14 @@ export default function Film({ script, poster, label, initialPicked, ref, childr
         <div ref={host} className="absolute inset-0" aria-hidden="true" />
         {/* A hand that follows the water until a visitor takes over, showing the motion to make. */}
         <div ref={guide} className="film-guide" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
+          <svg viewBox="0 0 24 24" className="for-mouse">
             <path d="M9 11.5V4.4a1.5 1.5 0 0 1 3 0V10l5.2 1.2a2 2 0 0 1 1.5 2.3l-.8 4.5a3 3 0 0 1-3 2.5h-3.3a3 3 0 0 1-2.4-1.2L5 14.7a1.4 1.4 0 0 1 2-1.9l2 1.6z" />
+          </svg>
+          {/* On a phone there is no pointer: a fingertip with arrows says slide. */}
+          <svg viewBox="0 0 120 48" className="for-touch film-guide-touch">
+            <path d="M22 12 8 24l14 12M98 12l14 12-14 12" />
+            <circle cx="60" cy="24" r="19" />
+            <circle cx="60" cy="24" r="10" />
           </svg>
         </div>
       </div>

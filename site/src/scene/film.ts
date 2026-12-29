@@ -41,7 +41,7 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
   }
   host.appendChild(canvas);
   R.shadowMap.enabled = true;
-  R.shadowMap.type = T.PCFSoftShadowMap;
+  R.shadowMap.type = window.innerWidth < 700 ? T.PCFShadowMap : T.PCFSoftShadowMap;
   R.shadowMap.autoUpdate = false;
   R.toneMapping = T.ACESFilmicToneMapping;
   R.toneMappingExposure = 1.08;
@@ -50,6 +50,7 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
   const cam = new T.PerspectiveCamera(36, 1, 0.1, 400);
   const k = createKit(scene, script);
   const set: SceneSet = SETS[script.set](k);
+  k.settle();
   const { jet, man, worker, washers, U } = k;
   const sections = [...root.querySelectorAll<HTMLElement>("[data-shot]")];
   const gauges = sections.map((s) => s.querySelector<HTMLElement>("[data-gauge]"));
@@ -103,6 +104,11 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
   }
   root.addEventListener("pointermove", paint, { passive: true });
   root.addEventListener("pointerdown", paint, { passive: true });
+  // Holding a finger down washes; it must not open the phone's copy or save menu.
+  const noMenu = (e: Event) => {
+    if (window.matchMedia("(pointer: coarse)").matches && !(e.target as Element).closest?.("a,input")) e.preventDefault();
+  };
+  root.addEventListener("contextmenu", noMenu);
 
   // ---------- Aim: a point sweeping across a surface at its current clean line ----------
   const local = V();
@@ -204,12 +210,16 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
 
   // ---------- Frame ----------
   let raf = 0;
+  let warm = false;
   let last = performance.now();
   let dusk = shots[0]?.dusk ? 1 : 0;
   let idleT = 0;
   let wasPicking = false;
-  let slow = 0;
+  let slow = 16;
   let frames = 0;
+  let judgeAt = 0;
+  let settled = false;
+  const sharpest = ratio;
   k.setDusk(dusk);
 
   function frame(now: number) {
@@ -217,14 +227,20 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
     const raw = now - last;
     const dt = Math.min(0.05, raw / 1000);
     last = now;
-    if (!shown || document.hidden) return;
+    if (stopped || !warm || !shown || document.hidden || document.documentElement.dataset.cover) return;
 
     // Drop the resolution if the device can't keep up, rather than let the page stutter.
-    if (frames++ > 30 && raw < 500) {
-      slow = slow * 0.95 + raw * 0.05;
-      if (slow > 30 && ratio > 0.8) {
-        ratio = Math.max(0.8, ratio * 0.8);
-        slow = 16;
+    if (++frames > 40 && raw < 250 && !settled) {
+      slow = slow * 0.92 + raw * 0.08;
+      if (!judgeAt) judgeAt = now + 600;
+      if (now > judgeAt && slow > 21) {
+        judgeAt = now + 900;
+        if (ratio > 0.85) ratio = Math.max(0.85, ratio * 0.8);
+        else {
+          // Still a steady 30 a second at the lowest setting: the phone is saving power, so blur buys nothing.
+          settled = true;
+          if (slow > 31 && slow < 35.5) ratio = Math.max(ratio, sharpest * 0.8);
+        }
         size();
       }
     }
@@ -304,11 +320,13 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
     k.setDusk(dusk);
     set.update?.(t, wipes);
 
-    if (dirty) {
+    // On phones his shadow follows him every other frame.
+    if (dirty && (W > 700 || frames % 2 || frames < 4)) {
       R.shadowMap.needsUpdate = true;
       dirty = false;
     }
     R.render(scene, cam);
+    if (frames === 1) for (const o of unseen) o.frustumCulled = true;
     if (frames === 2) onReady();
   }
 
@@ -318,6 +336,16 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
   io.observe(host);
   canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
   size();
+  // Everything is compiled and sent to the graphics chip behind the still picture, so no part of the page
+  // pauses to load when the camera first reaches it.
+  const unseen: T.Object3D[] = [];
+  scene.traverse((o) => {
+    if (o.frustumCulled) unseen.push(o);
+    o.frustumCulled = false;
+  });
+  R.compileAsync(scene, cam)
+    .catch(() => {})
+    .then(() => (warm = true));
   raf = requestAnimationFrame(frame);
 
   return {
@@ -338,6 +366,7 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
       io.disconnect();
       root.removeEventListener("pointermove", paint);
       root.removeEventListener("pointerdown", paint);
+      root.removeEventListener("contextmenu", noMenu);
       scene.traverse((o) => {
         const m = o as T.Mesh;
         m.geometry?.dispose();
@@ -347,6 +376,7 @@ export function startFilm({ root, host, guide, script, onReady, onTouched }: Opt
           mat.dispose();
         }
       });
+      k.noise.dispose();
       for (const w of washers) w.userData.mask.dispose();
       R.dispose();
       R.forceContextLoss();

@@ -39,7 +39,8 @@ type Contact = {
 
 const emptyContact: Contact = { name: "", phone: "", address: "", consentService: false, website: "" };
 
-export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode }) {
+export default function QuoteForm({ initialMode = "home", sheet = false, query }: { initialMode?: Mode; /** In the pop-up, where the buttons stay in reach. */ sheet?: boolean; query?: string }) {
+  const ids = sheet ? "sheet" : "q"; // the pop-up can be open over a page that has its own form
   const startsAsBid = initialMode === "bid";
   const [serviceList, setServiceList] = useState<ServiceKey[]>(startsAsBid ? ["commercial"] : []);
   const [home, setHome] = useState<HomeAnswers>({ problems: [] });
@@ -68,7 +69,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
   // The URL is only readable in the browser, so this runs once after hydration.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
+    const p = new URLSearchParams(query ?? window.location.search);
     const s = (p.get("services") ?? "")
       .split(",")
       .filter((k): k is ServiceKey => (serviceKeys as string[]).includes(k));
@@ -86,7 +87,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
       fence: pick("fence"),
       problems: (p.get("problems") ?? "").split(",").filter(Boolean),
     }));
-  }, [startsAsBid]);
+  }, [startsAsBid, query]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
@@ -193,7 +194,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
           ))}
         </ol>
 
-        <h2 ref={headingRef} tabIndex={-1} className="h-page mt-8 outline-none">
+        <h2 ref={headingRef} tabIndex={-1} className={`${sheet ? "h-section" : "h-page"} mt-8 scroll-mt-10 outline-none`}>
           {stepTitles[step]}
         </h2>
 
@@ -246,9 +247,9 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
         {step === "address" ? (
           <div className="mt-6 grid gap-5">
             {/* Address autocomplete provider is an open item for Christian. */}
-            <Field id="q-address" label={mode === "bid" ? "Property address" : "Service address"} error={errors.address}>
+            <Field id={`${ids}-address`} label={mode === "bid" ? "Property address" : "Service address"} error={errors.address}>
               <input
-                id="q-address"
+                id={`${ids}-address`}
                 className="field"
                 autoComplete="street-address"
                 placeholder="Street, city and ZIP"
@@ -263,16 +264,16 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
 
         {step === "contact" ? (
           <div className="mt-6 grid gap-5">
-            <Field id="q-name" label="Name" error={errors.name}>
-              <input id="q-name" className="field" autoComplete="name" value={contact.name} aria-invalid={!!errors.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
+            <Field id={`${ids}-name`} label="Name" error={errors.name}>
+              <input id={`${ids}-name`} className="field" autoComplete="name" value={contact.name} aria-invalid={!!errors.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} />
             </Field>
-            <Field id="q-phone" label="Phone" error={errors.phone}>
-              <input id="q-phone" className="field" type="tel" inputMode="tel" autoComplete="tel" value={contact.phone} aria-invalid={!!errors.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />
+            <Field id={`${ids}-phone`} label="Phone" error={errors.phone}>
+              <input id={`${ids}-phone`} className="field" type="tel" inputMode="tel" autoComplete="tel" value={contact.phone} aria-invalid={!!errors.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />
             </Field>
-            <Consent id="q-consent-1" checked={contact.consentService} onChange={(v) => setContact({ ...contact, consentService: v })} text={consentService} links />
+            <Consent id={`${ids}-consent-1`} checked={contact.consentService} onChange={(v) => setContact({ ...contact, consentService: v })} text={consentService} links />
             <div className="absolute -left-[9999px]" aria-hidden="true">
-              <label htmlFor="q-website">Website</label>
-              <input id="q-website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => setContact({ ...contact, website: e.target.value })} />
+              <label htmlFor={`${ids}-website`}>Website</label>
+              <input id={`${ids}-website`} tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => setContact({ ...contact, website: e.target.value })} />
             </div>
             {status === "error" ? (
               <p className="border-2 border-accent bg-panel p-3 font-semibold text-rose">
@@ -282,7 +283,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
           </div>
         ) : null}
 
-        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+        <div className={`mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6 ${sheet ? "price-sheet-next" : ""}`}>
           {stepIdx > 0 ? (
             <button type="button" onClick={back} className="btn btn-tertiary">
                Back
@@ -303,7 +304,9 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
         </div>
       </form>
 
-      <Summary mode={mode} serviceList={serviceList} home={home} propertyType={propertyType} address={contact.address.trim()} />
+      <div className={sheet ? "max-lg:hidden lg:[&_aside]:top-0" : "contents"}>
+        <Summary mode={mode} serviceList={serviceList} home={home} propertyType={propertyType} address={contact.address.trim()} />
+      </div>
     </div>
   );
 }

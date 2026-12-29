@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileActionBar from "@/components/MobileActionBar";
+import PriceSheet from "@/components/PriceSheet";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { areaServed } from "@/lib/towns";
@@ -43,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bevan.variable} ${libre.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${bevan.variable} ${libre.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col pb-[var(--bar)]">
         <a
           href="#main"
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <MobileActionBar />
+        <PriceSheet />
       </body>
     </html>
   );

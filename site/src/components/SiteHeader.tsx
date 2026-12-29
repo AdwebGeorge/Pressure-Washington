@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import FlagMenu from "./FlagMenu";
 import Icon from "./Icon";
 import Wordmark from "./Wordmark";
+import { cover, PRICE_OPEN } from "@/lib/cover";
 import { navServices } from "@/lib/services";
 import { site, telHref } from "@/lib/site";
 
@@ -56,7 +58,18 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    cover("menu", mobileOpen);
+    if (!mobileOpen) return;
+    const shut = () => setMobileOpen(false);
+    // Turning a tablet sideways can bring the full menu bar back.
+    const wide = window.matchMedia("(min-width: 1280px)");
+    wide.addEventListener("change", shut);
+    window.addEventListener(PRICE_OPEN, shut);
+    return () => {
+      cover("menu", false);
+      wide.removeEventListener("change", shut);
+      window.removeEventListener(PRICE_OPEN, shut);
+    };
   }, [mobileOpen]);
 
   const openSoon = () => {
@@ -117,13 +130,17 @@ export default function SiteHeader() {
           </Link>
           <button
             type="button"
-            className="flex size-12 items-center justify-center rounded-md text-navy xl:hidden"
+            className="flag-button xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileOpen((v) => !v)}
           >
-            <Icon name={mobileOpen ? "x" : "menu"} className="size-7" strokeWidth={2} />
+            <span aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            {mobileOpen ? "Close" : "Menu"}
           </button>
         </div>
       </div>
@@ -162,42 +179,7 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile menu */}
-      <div
-        id="mobile-menu"
-        className={`fixed inset-x-0 bottom-0 top-[var(--header)] z-40 overflow-y-auto bg-white pb-[var(--bar)] xl:hidden ${mobileOpen ? "block" : "hidden"}`}
-      >
-        <div className="px-[var(--gutter)] py-6">
-          <p className="text-sm font-semibold text-muted">Services</p>
-          <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
-            {navServices.map((s) => (
-              <li key={s.href}>
-                <Link href={s.href} className="flex items-center gap-3 rounded-md py-2">
-                  <span className="font-display text-lg text-navy">{s.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-6 border-t border-line pt-4">
-            {mainLinks.concat([{ href: "/contact", label: "Contact" }]).map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="flex items-center justify-between border-b border-line py-4 text-lg font-semibold text-navy">
-                  {l.label}
-                  <Icon name="arrow" className="size-5" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 grid gap-3">
-            <Link href="/get-your-price" className="btn btn-primary w-full">
-              Get your price
-            </Link>
-            <a href={telHref} className="btn btn-tertiary w-full">
-              <Icon name="phone" className="size-5" /> Call {site.phone.display}
-            </a>
-          </div>
-        </div>
-      </div>
+      <FlagMenu open={mobileOpen} pathname={pathname} onPick={() => setMobileOpen(false)} />
     </header>
   );
 }

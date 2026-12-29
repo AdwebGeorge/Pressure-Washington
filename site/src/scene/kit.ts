@@ -1,4 +1,5 @@
 import * as T from "three";
+import { fuse } from "./fuse";
 import { createWorker } from "./worker";
 
 // Shared parts for every 3D set: light, sky, washable surfaces, planting, the crew member and his water.
@@ -21,8 +22,9 @@ export const NAVY = 0x2a4a80;
 export const RED = 0xa81c2e;
 export const TRIM = 0xf7f6f2;
 
-const NOISE = `float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
+// Noise is read from a small random texture: one lookup where working it out would take four, which matters on phones.
+const NOISE = `uniform sampler2D uNoise;
+float n2(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture2D(uNoise,(i+f+.5)/256.).r;}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+7.1;a*=.5;}return s;}`;
 
 const DIRT = `
@@ -42,6 +44,13 @@ vec3 dirtCol(vec2 p,int k){float n=fbm(p*1.7+3.);
 export type Kit = ReturnType<typeof createKit>;
 
 export function createKit(scene: T.Scene, opts: { flag?: boolean } = {}) {
+  const small = window.innerWidth < 700;
+  const grain = seeded(4711);
+  const noise = new T.DataTexture(new Uint8Array(256 * 256).map(() => grain() * 256), 256, 256, T.RedFormat);
+  noise.wrapS = noise.wrapT = T.RepeatWrapping;
+  noise.magFilter = noise.minFilter = T.LinearFilter;
+  noise.needsUpdate = true;
+  const uNoise = { value: noise };
   const U = { time: { value: 0 }, dusk: { value: 0 } };
   const washers: Washer[] = [];
   const glow: T.MeshStandardMaterial[] = [];
@@ -52,7 +61,7 @@ export function createKit(scene: T.Scene, opts: { flag?: boolean } = {}) {
   const sun = new T.DirectionalLight(0xfff0d6, 3.4);
   sun.position.set(-16, 22, 20);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(small ? 1536 : 2048);
   Object.assign(sun.shadow.camera, { left: -24, right: 22, top: 20, bottom: -18, near: 1, far: 80 });
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.04;
@@ -64,7 +73,7 @@ export function createKit(scene: T.Scene, opts: { flag?: boolean } = {}) {
       side: T.BackSide,
       depthWrite: false,
       fog: false,
-      uniforms: U,
+      uniforms: { ...U, uNoise },
       vertexShader: `varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader: `uniform float time,dusk;varying vec3 d;${NOISE}
 void main(){float y=clamp(d.y,0.,1.);
@@ -75,6 +84,7 @@ float k=smoothstep(.50,.78,fbm(p))*smoothstep(.02,.22,d.y);
 c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     }),
   );
+  sky.renderOrder = 2; // after everything solid, so only the sky that shows is worked out
   scene.add(sky);
 
   const dayFog = new T.Color(0xcfe0e8);
@@ -183,17 +193,19 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     const s = new T.Sprite(new T.SpriteMaterial({ map, transparent: true, toneMapped: false, fog: false, depthTest: false, sizeAttenuation: false }));
     s.position.set(x, y, z);
     s.scale.set((height * 1024) / 192, height, 1);
-    s.renderOrder = 2;
+    s.renderOrder = 3;
     scene.add(s);
   }
 
   // ---------- Solids ----------
+  const still: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[] = []; // joined together by settle()
   const std = (o: T.MeshStandardMaterialParameters) => new T.MeshStandardMaterial({ roughness: 0.85, ...o });
   function solid(geo: T.BufferGeometry, color: T.ColorRepresentation, x: number, y: number, z: number, o: T.MeshStandardMaterialParameters = {}) {
     const m = new T.Mesh(geo, std({ color, ...o }));
     m.position.set(x, y, z);
     m.castShadow = m.receiveShadow = true;
     scene.add(m);
+    still.push(m);
     return m;
   }
   const box = (w: number, h: number, d: number, color: T.ColorRepresentation, x: number, y: number, z: number, o?: T.MeshStandardMaterialParameters) =>
@@ -208,10 +220,12 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, MASK, MASK);
     const mask = new T.CanvasTexture(c);
+    mask.generateMipmaps = false;
+    mask.minFilter = T.LinearFilter;
     const wipeU = { value: 0 };
     const mat = std({ map, side: T.DoubleSide });
     mat.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, { uMask: { value: mask }, uWipe: wipeU, uSize: { value: new T.Vector2(...size) }, uKind: { value: SURFACE_ID[surface] } });
+      Object.assign(s.uniforms, { uNoise, uMask: { value: mask }, uWipe: wipeU, uSize: { value: new T.Vector2(...size) }, uKind: { value: SURFACE_ID[surface] } });
       s.vertexShader = s.vertexShader
         .replace("#include <common>", "#include <common>\nvarying vec2 vD;")
         .replace("#include <begin_vertex>", "#include <begin_vertex>\nvD=uv;");
@@ -223,7 +237,7 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
      vec2 dp=vD*uSize;float edge=1.-vD.y+(n2(dp*2.2)-.5)*.10+(n2(vec2(dp.x*6.,1.))-.5)*.08;
      float w=1.-smoothstep(uWipe*1.24-.12,uWipe*1.24-.05,edge);
      float cl=max(smoothstep(.12,.75,texture2D(uMask,vD).r+(n2(dp*5.)-.5)*.22),w);
-     diffuseColor.rgb=mix(mix(diffuseColor.rgb,dirtCol(dp,uKind),dirtAmt(dp,vD,uKind)),diffuseColor.rgb,cl);
+     if(cl<.996)diffuseColor.rgb=mix(mix(diffuseColor.rgb,dirtCol(dp,uKind),dirtAmt(dp,vD,uKind)),diffuseColor.rgb,cl);
      wet=w*smoothstep(uWipe*1.24-.55,uWipe*1.24-.1,edge)*step(uWipe,.995);diffuseColor.rgb*=1.-.22*wet;`,
         )
         .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.22,wet);");
@@ -293,16 +307,18 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     box(w, 0.07, 0.08, TRIM, x, y, z + 0.06);
   }
 
+  // `at` keeps each clump's own coordinates once the clumps are joined.
   const leafy = (s: T.WebGLProgramParametersWithUniforms) => {
+    s.uniforms.uNoise = uNoise;
     s.vertexShader = s.vertexShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vL;${NOISE}`)
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvL=position;vec2 q=vec2(atan(position.z,position.x)*9.,position.y*7.);transformed+=normal*(n2(q)-.5)*.34;");
+      .replace("#include <common>", `#include <common>\nattribute vec3 at;varying vec3 vL;${NOISE}`)
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvL=at;vec2 q=vec2(atan(at.z,at.x)*9.,at.y*7.);transformed+=normal*(n2(q)-.5)*.34;");
     s.fragmentShader = s.fragmentShader
       .replace("#include <common>", `#include <common>\nvarying vec3 vL;${NOISE}`)
       .replace("#include <map_fragment>", "float lf=n2(vL.xy*9.+vL.z*5.)*.6+n2(vL.zy*19.+vL.x*8.)*.4;diffuseColor.rgb*=.5+lf*.95;");
   };
-  function leaf(x: number, y: number, z: number, r: number, color: number, seed: number) {
-    const g = new T.SphereGeometry(r, 36, 24);
+  function leaf(x: number, y: number, z: number, r: number, color: number, seed: number, far = false) {
+    const g = far ? new T.SphereGeometry(r, 16, 10) : new T.SphereGeometry(r, small ? 24 : 32, small ? 16 : 20);
     const p = g.attributes.position;
     const q = seeded(Math.abs(seed | 0) + 1);
     const a = q() * 9;
@@ -314,7 +330,10 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
       p.setXYZ(i, v.x * k, v.y * k * 0.82, v.z * k);
     }
     g.computeVertexNormals();
+    g.setAttribute("at", p.clone());
     const m = solid(g, color, x, y, z, { roughness: 1 });
+    m.castShadow = !far;
+    m.material.userData.kind = "leaf";
     m.material.onBeforeCompile = leafy;
     m.material.customProgramCacheKey = () => "leaf";
     return m;
@@ -330,7 +349,9 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     const m = new T.Mesh(new T.PlaneGeometry(260, 260), std({ color, roughness: 1 }));
     m.rotation.x = -Math.PI / 2;
     m.receiveShadow = true;
+    m.renderOrder = 1;
     m.material.onBeforeCompile = (s) => {
+      s.uniforms.uNoise = uNoise;
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vG;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvG=position.xy;");
       s.fragmentShader = s.fragmentShader
         .replace("#include <common>", `#include <common>\nvarying vec2 vG;${NOISE}`)
@@ -340,7 +361,7 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     return m;
   }
   function grass(count: number, [x0, x1, z0, z1]: [number, number, number, number], skip: (x: number, z: number) => boolean) {
-    const im = new T.InstancedMesh(new T.ConeGeometry(0.028, 0.26, 3), std({ color: 0x86a94f, roughness: 1 }), count);
+    const im = new T.InstancedMesh(new T.ConeGeometry(0.028, 0.26, 3, 1, true), std({ color: 0x86a94f, roughness: 1 }), count);
     const o = new T.Object3D();
     const c = new T.Color();
     const r = seeded(8);
@@ -361,7 +382,7 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
   }
   function treeline(z = -32) {
     const r = seeded(19);
-    for (let i = 0; i < 34; i++) leaf(-80 + i * 4.9, 2 + r() * 1.4, z - r() * 10, 3.6 + r() * 2, 0x62805a, i + 200);
+    for (let i = 0; i < 34; i++) leaf(-80 + i * 4.9, 2 + r() * 1.4, z - r() * 10, 3.6 + r() * 2, 0x62805a, i + 200, true);
   }
   function neighbour(x: number, z: number, color: number) {
     box(15, 3.6, 9, color, x, 1.8, z);
@@ -425,7 +446,7 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
   scene.add(man);
 
   // ---------- Water: a tight stream that opens into a fan, and mist where it lands ----------
-  const N = window.innerWidth < 700 ? 1300 : 2600;
+  const N = small ? 1000 : 2600;
   const wp = new Float32Array(N * 3);
   const wa = new Float32Array(N);
   const ws = new Float32Array(N);
@@ -495,8 +516,11 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     for (const k of ["position", "a", "s"]) wg.attributes[k].needsUpdate = true;
   }
 
+  /** Call once the set is built and nothing in it will be moved again. */
+  const settle = () => fuse(scene, still);
+
   return {
-    scene, U, washers, glow, man, worker, jet, pointScale, face, label, setDusk, flow, spot, clearSpots,
+    settle, noise, scene, U, washers, glow, man, worker, jet, pointScale, face, label, setDusk, flow, spot, clearSpots,
     tex, lap, shingle, slab, planks, brick, std, solid, box, washable, flat,
     glass, windowUnit, leaf, oak, shrub, lawn, grass, treeline, neighbour, fence, flag,
   };

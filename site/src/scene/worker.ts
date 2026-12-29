@@ -1,4 +1,5 @@
 import * as T from "three";
+import { fuse } from "./fuse";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
 // The crew member who does the washing, with his machine and hose. Everything is drawn in code: no model files.
@@ -446,6 +447,10 @@ export function createWorker(tex: Tex, face: string) {
     bendHose();
   }
   const wandGoal = new T.Object3D();
+
+  // Each rigid part becomes one mesh; the printed name is see-through, so it stays on its own.
+  for (const part of [body, head, hips, wand, machine, ...arms.map((a) => a.hand), ...legs.map((l) => l.foot)])
+    fuse(part, part.children.filter((c): c is T.Mesh<T.BufferGeometry, T.MeshStandardMaterial> => c instanceof T.Mesh && !(c.material as T.Material).transparent));
 
   return {
     root,
