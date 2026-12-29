@@ -113,7 +113,11 @@ export async function notifyOwners(email: Email): Promise<boolean> {
       body: JSON.stringify({ from, to, subject: email.subject, text: email.body, reply_to: email.replyTo }),
       signal: AbortSignal.timeout(10_000),
     });
-    if (!res.ok) console.error("[notify] Email service refused the message:", res.status);
+    if (!res.ok) {
+      // Only the short error name: the full message can contain an email address.
+      const why: unknown = await res.json().catch(() => null);
+      console.error("[notify] Email service refused the message:", res.status, text(record(why).name, 60));
+    }
     return res.ok;
   } catch (err) {
     console.error("[notify] Email service unreachable:", err instanceof Error ? err.name : "unknown error");
