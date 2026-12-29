@@ -5,6 +5,7 @@ import CtaBand from "@/components/CtaBand";
 import Icon from "@/components/Icon";
 import SceneHero from "@/components/SceneHero";
 import TrustStrip from "@/components/TrustStrip";
+import Owner from "@/components/about/Owner";
 import PromiseCards from "@/components/about/PromiseCards";
 import { pageScripts } from "@/scene/scripts";
 
@@ -28,6 +29,7 @@ export default function About() {
         title="Washing houses like our name is on it"
         lead="Pressure Washington is your local pressure washing company. Every job comes with a fixed price upfront, an insured crew, and a 7-day redo guarantee."
       />
+      <Owner />
       <TrustStrip />
 
       <section className="px-[var(--gutter)] grid gap-12 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:py-28">

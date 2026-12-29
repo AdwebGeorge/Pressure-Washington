@@ -890,3 +890,18 @@ h3 {
     clip-path: inset(0 0 0 0);
   }
 }
+
+/* An owner's photo with the flag's stripes flying out from behind it. */
+.owner {
+  position: relative;
+  width: calc(100% - 1.5rem);
+  max-width: 25rem;
+  isolation: isolate;
+}
+.owner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+  background: repeating-linear-gradient(var(--color-accent) 0 1.5rem, #fff 1.5rem 3rem);
+}
