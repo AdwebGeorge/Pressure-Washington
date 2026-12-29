@@ -26,7 +26,7 @@ export default function Guarantee() {
       <SceneHero
         script={pageScripts.guarantee}
         poster="/scenes/guarantee.jpg"
-        alt="The colonial figure from the logo washing the front of a house"
+        alt="A Pressure Washington crew member washing the front of a house"
         crumbs={[{ href: "/guarantee", label: "Guarantee" }]}
         title="If it isn't right, we redo it free"
         lead="That's the 7-day redo guarantee. Tell us within 7 days of the job and we'll come back and fix it."

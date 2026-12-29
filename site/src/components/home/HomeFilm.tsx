@@ -40,7 +40,7 @@ export default function HomeFilm() {
       script={homeScript}
       initialPicked={START}
       poster="/scenes/home.jpg"
-      label="A Texas house with a grimy front, and the colonial figure from the Pressure Washington logo washing it"
+      label="A Texas house with a grimy front, and a Pressure Washington crew member washing it"
       hint="Drag across the house to wash it"
     >
       <HeroCopy title="The Wright way to wash" lead="Algae, rust and years of Houston weather, washed off your house, roof and driveway. You know the price before we start." />

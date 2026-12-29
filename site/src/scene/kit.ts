@@ -376,27 +376,29 @@ c=mix(c,mix(vec3(1.),vec3(1.,.74,.60),dusk),k*.85);gl_FragColor=vec4(c,1.);}`,
     return m;
   }
 
-  // The 1777 flag, thirteen stars in a ring.
+  // The American flag, to the official proportions: fifty stars in nine staggered rows.
   function flag(x: number, z: number, h = 7.2, scale = 1) {
     if (opts.flag === false) return;
-    const map = tex(780, 410, (g, w, b) => {
+    const map = tex(1558, 820, (g, w, b) => {
       for (let i = 0; i < 13; i++) {
         g.fillStyle = i % 2 ? "#ffffff" : "#b22234";
         g.fillRect(0, (i * b) / 13, w, b / 13 + 1);
       }
       g.fillStyle = "#1c335c";
-      g.fillRect(0, 0, 312, (b * 7) / 13 + 1);
+      g.fillRect(0, 0, b * 0.76, (b * 7) / 13);
       g.fillStyle = "#fff";
-      for (let i = 0; i < 13; i++) {
-        const a = (i / 13) * Math.PI * 2 - Math.PI / 2;
-        g.beginPath();
-        for (let k = 0; k < 10; k++) {
-          const q = a + (k * Math.PI) / 5;
-          const d = k % 2 ? 6 : 15;
-          g.lineTo(156 + Math.cos(a) * 78 + Math.cos(q) * d, 110 + Math.sin(a) * 78 + Math.sin(q) * d);
+      for (let row = 0; row < 9; row++)
+        for (let n = 0; n < (row % 2 ? 5 : 6); n++) {
+          const cx = b * 0.0633 * (1 + n * 2 + (row % 2));
+          const cy = b * 0.0538 * (row + 1);
+          g.beginPath();
+          for (let k = 0; k < 10; k++) {
+            const q = (k * Math.PI) / 5 - Math.PI / 2;
+            const d = b * 0.0308 * (k % 2 ? 0.382 : 1);
+            g.lineTo(cx + Math.cos(q) * d, cy + Math.sin(q) * d);
+          }
+          g.fill();
         }
-        g.fill();
-      }
     });
     solid(new T.CylinderGeometry(0.05 * scale, 0.07 * scale, h, 10), 0xe8e8e4, x, h / 2, z, { metalness: 0.5, roughness: 0.35 });
     solid(new T.SphereGeometry(0.13 * scale, 14, 10), 0xe2b64a, x, h + 0.1, z, { metalness: 0.8, roughness: 0.25 });

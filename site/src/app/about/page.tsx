@@ -23,7 +23,7 @@ export default function About() {
       <SceneHero
         script={pageScripts.about}
         poster="/scenes/about.jpg"
-        alt="The colonial figure from the logo beside a thirteen-star flag"
+        alt="A Pressure Washington crew member at a house flying the American flag"
         crumbs={[{ href: "/about", label: "About" }]}
         title="Washing houses like our name is on it"
         lead="Pressure Washington is your local pressure washing company. Every job comes with a fixed price upfront, an insured crew, and a 7-day redo guarantee."
