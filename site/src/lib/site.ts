@@ -4,8 +4,7 @@ export const site = {
   name: "Pressure Washington",
   slogan: "The Wright Way to Wash",
   url: "https://pressurewashington.com",
-  // PLACEHOLDER: 555-01xx numbers are reserved for fiction. Swap in the call-tracking number.
-  phone: { display: "(832) 555-0142", tel: "+18325550142" },
+  phone: { display: "(832) 221-8349", tel: "+18322218349" },
   email: "info@pressurewashington.com",
   // PLACEHOLDER: hours have not been decided. Used by the contact page's "open now" status.
   hours: {
