@@ -3,12 +3,14 @@ import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import PageHero from "@/components/PageHero";
+import SceneHero from "@/components/SceneHero";
 import TrustStrip from "@/components/TrustStrip";
 import PropertyTabs from "@/components/commercial/PropertyTabs";
 import ScheduleStrip from "@/components/commercial/ScheduleStrip";
 import QuoteForm from "@/components/quote/QuoteForm";
 import { site } from "@/lib/site";
+import { areaServed } from "@/lib/towns";
+import { commercialScript } from "@/scene/scripts";
 
 const title = "Commercial Pressure Washing: Fixed-Price Bids | Pressure Washington";
 const description =
@@ -45,26 +47,27 @@ export default function Commercial() {
           serviceType: "Commercial pressure washing",
           description,
           provider: { "@type": "Organization", name: site.name, url: site.url },
-          areaServed: { "@type": "State", name: "Texas" },
+          areaServed,
         }}
       />
-      <PageHero
+      <SceneHero
+        script={commercialScript}
+        poster="/scenes/commercial.jpg"
+        alt="A 3D model of a row of brick shops with a dirty sidewalk"
         crumbs={[{ href: "/commercial", label: "Commercial" }]}
-        title="One call. Every property. Done on schedule."
-        lead="Fixed-price commercial pressure washing for apartment communities, HOAs, storefronts and offices, scheduled around your tenants, invoiced the way your office needs, and guaranteed."
-        image="/images/commercial.jpg"
-        imageAlt="Apartment community with brick and white buildings around a parking area"
+        title="Clean sidewalks before you open"
+        lead="Fixed-price commercial pressure washing for storefronts, HOAs, apartments and offices, scheduled around the people who use them."
         cta={{ href: "#bid", label: "Request a bid" }}
       />
       <TrustStrip />
 
-      <section className="wrap py-20 lg:py-28">
+      <section className="px-[var(--gutter)] py-20 lg:py-28">
         <h2 className="h-section max-w-[20ch]">Built for the person who manages the property.</h2>
         <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {points.map((p) => (
             <li key={p.title} className="card-top pt-5">
-              <Icon name={p.icon} className="size-8 text-snow" strokeWidth={1.6} />
-              <p className="mt-3 font-display text-xl font-bold text-snow">{p.title}</p>
+              <Icon name={p.icon} className="size-8 text-navy" strokeWidth={1.6} />
+              <p className="mt-3 font-display text-xl font-bold text-navy">{p.title}</p>
               <p className="mt-1.5 text-ink/80">{p.body}</p>
             </li>
           ))}
@@ -72,30 +75,30 @@ export default function Commercial() {
       </section>
 
       <section className="border-t border-line py-20 lg:py-28">
-        <div className="wrap">
+        <div className="px-[var(--gutter)]">
           <h2 className="h-section mb-8">What kind of property?</h2>
           <PropertyTabs />
         </div>
       </section>
 
       <section className="bg-panel py-20 lg:py-28">
-        <div className="wrap">
+        <div className="px-[var(--gutter)]">
           <h2 className="h-section max-w-[22ch]">Pick a schedule. See the year.</h2>
           <p className="mb-8 mt-3 max-w-[56ch] text-ink/85">Recurring visits are set once and carried out at the same fixed price each time.</p>
           <ScheduleStrip />
         </div>
       </section>
 
-      <section id="bid" className="wrap scroll-mt-24 py-20 lg:py-28">
+      <section id="bid" className="px-[var(--gutter)] scroll-mt-24 py-20 lg:py-28">
         <h2 className="h-section">Request a bid</h2>
         <p className="mb-10 mt-3 max-w-[56ch] text-ink/85">Three quick questions. We&apos;ll call you today.</p>
         <QuoteForm initialMode="bid" />
       </section>
 
       <div className="border-t border-line">
-        <Faq items={faqs} group="commercial-faq" title="Commercial: questions" />
+        <Faq items={faqs} group="commercial-faq" title="Commercial questions" />
       </div>
-      <CtaBand title="One call covers every property." href="#bid" label="Request a bid" />
+      <CtaBand title="One call covers every property" href="#bid" label="Request a bid" />
     </>
   );
 }

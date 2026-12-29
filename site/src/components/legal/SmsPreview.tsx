@@ -21,7 +21,7 @@ export default function SmsPreview() {
   const stopped = [...msgs].reverse().find((m) => m.from === "you" && (m.text === "STOP" || m.text === "START"))?.text === "STOP";
   const send = (k: string) => setMsgs((m) => [...m, { from: "you", text: k }, { from: "us", text: replies[k] }]);
   return (
-    <div className="border-2 border-snow bg-base">
+    <div className="border-2 border-navy bg-base">
       <p className="bg-navy px-4 py-2 text-[0.88rem] font-semibold text-white">Try it: what our texts look like</p>
       <ol className="grid max-h-80 gap-2 overflow-y-auto p-3" aria-live="polite">
         {msgs.map((m, i) => (
@@ -36,7 +36,7 @@ export default function SmsPreview() {
             Reply {k}
           </button>
         ))}
-        <button type="button" onClick={() => setMsgs(start)} className="ml-auto text-[0.82rem] font-semibold text-muted hover:text-snow">
+        <button type="button" onClick={() => setMsgs(start)} className="ml-auto text-[0.82rem] font-semibold text-muted">
           Reset
         </button>
       </div>

@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto_Slab, Source_Sans_3 } from "next/font/google";
+import { Bevan, Libre_Franklin } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileActionBar from "@/components/MobileActionBar";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { areaServed } from "@/lib/towns";
 
-// Roboto Slab matches the lettering in the logo lockups.
-const slab = Roboto_Slab({
-  variable: "--font-slab",
+// Bevan is a heavy slab cut for signs and posters, in keeping with the lettering in the logo lockups.
+const bevan = Bevan({
+  variable: "--font-bevan",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "400",
   display: "swap",
 });
 
-const source = Source_Sans_3({
-  variable: "--font-source",
+const libre = Libre_Franklin({
+  variable: "--font-libre",
   subsets: ["latin"],
   display: "swap",
 });
@@ -33,16 +34,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${slab.variable} ${source.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col pb-[4.25rem] md:pb-0">
+    <html lang="en" className={`${bevan.variable} ${libre.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col pb-[var(--bar)]">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-base focus:px-4 focus:py-2 focus:text-snow"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               slogan: site.slogan,
               telephone: site.phone.tel,
               email: site.email,
-              areaServed: { "@type": "State", name: "Texas" },
+              areaServed,
             },
             {
               "@context": "https://schema.org",

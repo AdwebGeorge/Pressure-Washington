@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
-import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import PageHero from "@/components/PageHero";
+import SceneHero, { FilmCard } from "@/components/SceneHero";
 import TrustStrip from "@/components/TrustStrip";
 import PressureDial from "@/components/soft/PressureDial";
 import { site } from "@/lib/site";
+import { areaServed } from "@/lib/towns";
+import { softScript } from "@/scene/scripts";
 
 const title = "Soft Washing: Fixed Price, Insured Crews | Pressure Washington";
 const description =
@@ -22,6 +23,12 @@ const compare = [
   { row: "Used on", soft: "Siding, brick, stucco, painted wood, roofs", pressure: "Concrete driveways, walkways and sidewalks" },
   { row: "Algae and mildew", soft: "Killed, so it comes back slower", pressure: "Blasted off the surface" },
   { row: "Risk to the surface", soft: "Low", pressure: "Damage if used on the wrong surface" },
+];
+
+const steps = [
+  { t: "Apply", b: "Cleaning solution goes on at low pressure, matched to the surface." },
+  { t: "Dwell", b: "It sits long enough to break down algae, mildew and dirt." },
+  { t: "Rinse", b: "A low-pressure rinse carries everything away." },
 ];
 
 const faqs = [
@@ -54,65 +61,58 @@ export default function SoftWashing() {
           serviceType: "Soft washing",
           description,
           provider: { "@type": "Organization", name: site.name, url: site.url },
-          areaServed: { "@type": "State", name: "Texas" },
+          areaServed,
         }}
       />
-      <PageHero
+      <SceneHero
+        script={softScript}
+        poster="/scenes/soft-washing.jpg"
+        alt="A 3D model of a house being soft washed"
+        hint="Drag to wash it yourself"
         crumbs={[{ href: "/soft-washing", label: "Soft washing" }]}
-        title="Soft washing: low pressure, the right cleaner, guaranteed."
+        title="Soft washing lets the cleaner do the work"
         lead="A soft wash cleans siding and roofs with a cleaning solution instead of a blast of water. It's how we wash every house and every roof, and why your siding and shingles come out clean, not damaged."
-        image="/images/soft-washing.jpg"
-        imageAlt="Single-story home with blue siding and a dark shingle roof"
-        wash
-        seed={29}
-      />
+      >
+        {steps.map((s, i) => (
+          <FilmCard key={s.t} shot={`step-${i + 1}`} right={i % 2 === 1} title={s.t}>
+            <p>{s.b}</p>
+          </FilmCard>
+        ))}
+      </SceneHero>
       <TrustStrip />
 
-      <section className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-28">
-        <div>
-          <h2 className="h-section">What soft washing is</h2>
-          <p className="mt-5 text-ink/85">
+      <section className="grid gap-8 px-[var(--gutter)] py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16 lg:py-28">
+        <h2 className="h-section">What soft washing is</h2>
+        <div className="lede max-w-[58ch]">
+          <p className="text-ink">
             Soft washing is a cleaning method, not a separate service. A crew applies a cleaning solution at low pressure, gives it time to break down algae, mildew and dirt, then rinses it all away.
           </p>
           <p className="mt-4 text-ink/85">
             It&apos;s gentler than pressure washing and, on siding and roofs, it works better: the solution kills what&apos;s growing instead of just knocking off what the water can reach.
           </p>
         </div>
-        <ol className="grid gap-6 sm:grid-cols-3">
-          {[
-            { t: "Apply", b: "Cleaning solution at low pressure, matched to the surface." },
-            { t: "Dwell", b: "It sits long enough to break down algae, mildew and dirt." },
-            { t: "Rinse", b: "A low-pressure rinse carries everything away." },
-          ].map((s, i) => (
-            <li key={s.t} className="border-t-2 border-snow pt-4">
-              <span className="font-display text-5xl font-bold text-snow">{i + 1}</span>
-              <p className="mt-2 font-display text-2xl font-bold text-snow">{s.t}</p>
-              <p className="mt-1.5 text-ink/80">{s.b}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className="border-t border-line py-20 lg:py-28">
-        <div className="wrap">
+        <div className="px-[var(--gutter)]">
           <PressureDial />
         </div>
       </section>
 
       <section className="bg-panel py-20 lg:py-28">
-        <div className="wrap">
+        <div className="px-[var(--gutter)]">
           <h2 className="h-section max-w-[22ch]">Soft wash vs pressure wash</h2>
           <div className="mt-10 overflow-x-auto">
             <table className="w-full min-w-[40rem] border-collapse text-left">
               <thead>
-                <tr className="border-b-2 border-snow">
+                <tr className="border-b-2 border-navy">
                   <th className="w-1/4 py-3 pr-4 text-[0.95rem] font-semibold text-muted" scope="col">
                     <span className="sr-only">Compare</span>
                   </th>
-                  <th className="py-3 pr-4 font-display text-2xl font-bold text-snow" scope="col">
+                  <th className="py-3 pr-4 font-display text-2xl font-bold text-navy" scope="col">
                     Soft wash
                   </th>
-                  <th className="py-3 font-display text-2xl font-bold text-snow" scope="col">
+                  <th className="py-3 font-display text-2xl font-bold text-navy" scope="col">
                     Pressure wash
                   </th>
                 </tr>
@@ -120,7 +120,7 @@ export default function SoftWashing() {
               <tbody>
                 {compare.map((c) => (
                   <tr key={c.row} className="border-b border-line transition-colors hover:bg-base">
-                    <th scope="row" className="py-4 pr-4 font-semibold text-snow">
+                    <th scope="row" className="py-4 pr-4 font-semibold text-navy">
                       {c.row}
                     </th>
                     <td className="py-4 pr-4">{c.soft}</td>
@@ -133,7 +133,7 @@ export default function SoftWashing() {
         </div>
       </section>
 
-      <section className="wrap py-20 lg:py-28">
+      <section className="px-[var(--gutter)] py-20 lg:py-28">
         <h2 className="h-section">Where we use it</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {[
@@ -145,8 +145,8 @@ export default function SoftWashing() {
                 <Image src={c.image} alt={c.alt} fill sizes="(min-width: 768px) 25vw, 100vw" className="object-cover" />
               </span>
               <span className="flex flex-col justify-center p-6">
-                <span className="flex items-center gap-2 font-display text-2xl font-bold text-snow group-hover:text-snow">
-                  {c.name} <Icon name="arrow" className="size-5" strokeWidth={2} />
+                <span className="flex items-center gap-2 font-display text-2xl font-bold text-navy">
+                  {c.name}
                 </span>
                 <span className="mt-2 text-ink/80">{c.body}</span>
               </span>
@@ -156,9 +156,9 @@ export default function SoftWashing() {
       </section>
 
       <div className="border-t border-line">
-        <Faq items={faqs} group="soft-faq" title="Soft washing: questions" />
+        <Faq items={faqs} group="soft-faq" title="Soft washing questions" />
       </div>
-      <CtaBand title="Get your soft wash price today." />
+      <CtaBand title="Get your soft wash price today" />
     </>
   );
 }

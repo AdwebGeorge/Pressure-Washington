@@ -26,18 +26,18 @@ export default function BookedTogether({ base, items }: { base: { name: string; 
         {items.map((i) => {
           const on = picked.includes(i.formKey);
           return (
-            <li key={i.slug} className={`flex flex-col border-2 bg-base transition-colors ${on ? "border-snow" : "border-line"}`}>
+            <li key={i.slug} className={`flex flex-col border-2 bg-base transition-colors ${on ? "border-navy" : "border-line"}`}>
               <button type="button" aria-pressed={on} onClick={() => toggle(i.formKey)} className="group flex flex-1 flex-col text-left">
                 <span className="relative block aspect-[16/10] overflow-hidden">
                   <Image src={i.image} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
                   <span
-                    className={`absolute right-3 top-3 flex size-9 items-center justify-center rounded-full border-2 ${on ? "border-snow bg-navy text-white" : "border-white bg-base text-snow"}`}
+                    className={`absolute right-3 top-3 flex size-9 items-center justify-center rounded-[4px] border-2 ${on ? "border-navy bg-navy text-white" : "border-white bg-base text-navy"}`}
                   >
                     <Icon name={on ? "check" : "x"} className={`size-5 ${on ? "" : "rotate-45"}`} strokeWidth={2.4} />
                   </span>
                 </span>
                 <span className="block p-5">
-                  <span className="block font-display text-xl font-bold text-snow">{on ? `${i.name} added` : `Add ${i.name.toLowerCase()}`}</span>
+                  <span className="block font-display text-xl font-bold text-navy">{on ? `${i.name} added` : `Add ${i.name.toLowerCase()}`}</span>
                   <span className="mt-1 block text-[0.95rem] text-ink/75">{i.blurb}</span>
                 </span>
               </button>
@@ -49,12 +49,11 @@ export default function BookedTogether({ base, items }: { base: { name: string; 
         })}
       </ul>
       <div className="mt-8 flex flex-col items-start gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-        <p className="font-semibold text-snow" aria-live="polite">
+        <p className="font-semibold text-navy" aria-live="polite">
           {names.join(" + ")}
         </p>
         <Link href={`/get-your-price?services=${keys.join(",")}`} className="btn btn-primary">
           {keys.length > 1 ? `Get one price for ${keys.length} jobs` : "Get your price"}
-          <Icon name="arrow" className="size-5" strokeWidth={2} />
         </Link>
       </div>
     </div>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PhotoCredits() {
   return (
-    <section className="wrap pb-24 pt-8 lg:pt-12">
+    <section className="px-[var(--gutter)] pb-24 pt-8 lg:pt-12">
       <Breadcrumbs items={[{ href: "/photo-credits", label: "Photo credits" }]} />
       <h1 className="h-hero mt-4">Photo credits</h1>
       <p className="lede mb-10 mt-4 max-w-[60ch] text-ink/85">

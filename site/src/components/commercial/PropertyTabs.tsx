@@ -85,7 +85,7 @@ export default function PropertyTabs() {
           <p className="mt-3 text-ink/85">{t.body}</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {t.items.map((i) => (
-              <li key={i} className="flex items-start gap-2.5 font-semibold text-snow">
+              <li key={i} className="flex items-start gap-2.5 font-semibold text-navy">
                 <Icon name="check" className="mt-0.5 size-5 shrink-0" strokeWidth={2.4} />
                 {i}
               </li>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import Wordmark from "./Wordmark";
 import { navServices } from "@/lib/services";
+import { towns } from "@/lib/towns";
 import { mailHref, site, smsHref, telHref } from "@/lib/site";
 
 const company = [
@@ -23,11 +24,11 @@ const legal = [
 export default function SiteFooter() {
   return (
     <footer className="bg-navy text-white">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div className="px-[var(--gutter)] grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Wordmark inverse />
           <p className="mt-6 max-w-xs text-white/80">
-            Your local pressure washing company. Fixed price upfront, insured crews, and a 7-day redo guarantee.
+            The Wright way to wash.
           </p>
           <div className="mt-6 grid gap-2">
             <a href={telHref} className="flex items-center gap-3 font-semibold hover:underline">
@@ -51,9 +52,9 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="wrap flex flex-col gap-2 py-6 text-[0.9rem] text-white/75 sm:flex-row sm:items-center sm:justify-between">
-          <p>Pressure Washington · The Wright Way to Wash</p>
-          <p>Serving homes and businesses across Texas</p>
+        <div className="px-[var(--gutter)] flex flex-col gap-2 py-6 text-[0.9rem] text-white/75 sm:flex-row sm:items-center sm:justify-between">
+          <p>Pressure Washington</p>
+          <p>Washing in {towns.map((t) => t.name).join(", ")}</p>
         </div>
       </div>
     </footer>

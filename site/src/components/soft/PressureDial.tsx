@@ -40,7 +40,7 @@ export default function PressureDial() {
   const [value, setValue] = useState(16);
   const level: Level = value < 34 ? 1 : value < 67 ? 2 : 3;
   const zone = zones[level - 1];
-  const zoneColour = ["#f4f5f7", "#8d98ad", "#b22234"];
+  const zoneColour = ["#2a4a80", "#6b7f99", "#b22234"];
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
@@ -52,14 +52,14 @@ export default function PressureDial() {
           {[0, 30, 60, 90, 120, 150, 180].map((d) => {
             const [x1, y1] = pt(d, R - 20);
             const [x2, y2] = pt(d, R - 30);
-            return <line key={d} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#98a1b3" strokeWidth="2" />;
+            return <line key={d} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#55627a" strokeWidth="2" />;
           })}
           <g style={{ transform: `rotate(${value * 1.8}deg)`, transformOrigin: `${CX}px ${CY}px`, transition: "transform 0.25s cubic-bezier(.3,.7,.3,1)" }}>
-            <line x1={CX} y1={CY} x2={CX - (R - 34)} y2={CY} stroke="#f4f5f7" strokeWidth="5" strokeLinecap="round" />
+            <line x1={CX} y1={CY} x2={CX - (R - 34)} y2={CY} stroke="#14233f" strokeWidth="5" strokeLinecap="round" />
           </g>
-          <circle cx={CX} cy={CY} r="11" fill="#f4f5f7" />
-          <text x="24" y="186" fontSize="13" fill="#98a1b3" fontWeight="600">Low</text>
-          <text x="296" y="186" fontSize="13" fill="#98a1b3" fontWeight="600" textAnchor="end">Full</text>
+          <circle cx={CX} cy={CY} r="11" fill="#14233f" />
+          <text x="24" y="186" fontSize="13" fill="#55627a" fontWeight="600">Low</text>
+          <text x="296" y="186" fontSize="13" fill="#55627a" fontWeight="600" textAnchor="end">Full</text>
         </svg>
         <p className="mt-2 text-center font-display text-3xl font-bold" style={{ color: zoneColour[level - 1] }}>
           {zone.method}
@@ -76,7 +76,7 @@ export default function PressureDial() {
           max={100}
           value={value}
           onChange={(e) => setValue(Number(e.target.value))}
-          className="mt-6 w-full accent-[#f4f5f7]"
+          className="mt-6 w-full accent-navy"
           aria-valuetext={zone.method}
         />
         <div className="mt-4 grid grid-cols-3 gap-2">
@@ -104,9 +104,9 @@ export default function PressureDial() {
             const status = level > s.max ? "harm" : level < s.min ? "weak" : "ok";
             return (
               <li key={s.name} className="flex items-center justify-between gap-4 py-3.5">
-                <span className="font-semibold text-snow">{s.name}</span>
+                <span className="font-semibold text-navy">{s.name}</span>
                 <span
-                  className={`flex items-center gap-2 text-[0.92rem] font-semibold ${status === "harm" ? "text-snow" : status === "ok" ? "text-snow" : "text-muted"}`}
+                  className={`flex items-center gap-2 text-[0.92rem] font-semibold ${status === "harm" ? "text-navy" : status === "ok" ? "text-navy" : "text-muted"}`}
                 >
                   <Icon name={status === "ok" ? "check" : status === "harm" ? "x" : "drop"} className="size-5" strokeWidth={2.4} />
                   {status === "ok" ? "Right pressure" : status === "harm" ? "Too much, risks damage" : "Too gentle to clean well"}

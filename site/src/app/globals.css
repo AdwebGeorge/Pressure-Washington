@@ -1,30 +1,40 @@
 @import "tailwindcss";
 
-/* Brand tokens from playbook Ch. 6.3–6.6. Flat colour only: no gradients, glows or blur. No white page backgrounds: the ground is dark.
-   The colonial figure in the logo sets the look: slab lettering, tracked capitals, stars and double rules. */
+/* Sky, navy, red and white, as in the 3D scenes. Flat colour only: no glows, blur or gradients behind type.
+   Header: 4.125rem tall. Phones also have a 4.25rem action bar at the bottom; --stage is what's left for a full-screen scene. */
 @theme {
-  /* Dark ground with the colonial colours on top: navy, red and white only. */
-  --color-base: #0b1220;
-  --color-panel: #121b2e;
-  --color-navy: #1b2a49;
-  --color-navy-deep: #121d34;
-  --color-navy-mid: #8d98ad;
-  --color-navy-tint: #223050;
-  --color-snow: #f4f5f7;
+  --color-base: #f1f6f9;
+  --color-panel: #dce9f0;
+  --color-navy: #14233f;
+  --color-navy-deep: #0c172c;
+  --color-navy-tint: #c3d5df;
   --color-accent: #b22234;
   --color-accent-dark: #911b2a;
-  --color-rose: #f0919b;
-  --color-ink: #d6dae3;
-  --color-muted: #98a1b3;
-  --color-line: #27334f;
+  --color-rose: #a01b2c;
+  --color-ink: #22314d;
+  --color-muted: #52607a;
+  --color-line: #b4c6d1;
 
-  --font-display: var(--font-slab), "Rockwell", Georgia, serif;
-  --font-sans: var(--font-source), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-bevan), "Rockwell", Georgia, serif;
+  --font-sans: var(--font-libre), "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  --header: 4.125rem;
+  --bar: 4.25rem;
+  --stage: calc(100svh - var(--header) - var(--bar));
+  --gutter: max(4vw, 1.25rem);
+}
+@media (min-width: 768px) {
+  :root {
+    --bar: 0px;
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header) + 1rem);
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -55,20 +65,20 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    color: var(--color-snow);
-    font-weight: 700;
-    line-height: 1.1;
+    color: var(--color-navy);
+    font-weight: 400;
+    line-height: 1.06;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-snow);
+    outline: 2px solid var(--color-navy);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-snow);
+    background: var(--color-navy);
     color: var(--color-base);
   }
   details > summary {
@@ -82,7 +92,7 @@
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 80rem;
+    max-width: 86rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -98,48 +108,51 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 3rem;
-    padding: 0.75rem 1.375rem;
-    border-radius: 6px;
-    border: 2px solid transparent;
-    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 700;
     font-size: 1rem;
     line-height: 1.2;
     white-space: nowrap;
     transition:
-      background-color 0.15s,
-      color 0.15s,
-      border-color 0.15s;
+      transform 0.12s,
+      box-shadow 0.12s,
+      background-color 0.15s;
   }
+  /* A solid lower edge, like a painted sign. Pressing the button pushes it flat. */
   .btn-primary {
     background: var(--color-accent);
     color: #fff;
-  }
-  .btn-primary:hover {
-    background: var(--color-accent-dark);
+    box-shadow: 0 5px 0 #6b101c;
   }
   .btn-secondary {
-    background: var(--color-snow);
-    color: var(--color-base);
-  }
-  .btn-secondary:hover {
-    background: #fff;
+    background: var(--color-navy);
+    color: #fff;
+    box-shadow: 0 5px 0 #050b17;
   }
   .btn-tertiary {
-    background: transparent;
-    color: var(--color-snow);
-    border-color: var(--color-snow);
+    background: #fff;
+    color: var(--color-navy);
+    box-shadow: 0 5px 0 var(--color-navy-tint);
+  }
+  .btn-on-red {
+    background: #fff;
+    color: var(--color-navy);
+    box-shadow: 0 5px 0 #6b101c;
+  }
+  .btn:hover {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #6b101c;
+  }
+  .btn-secondary:hover {
+    box-shadow: 0 3px 0 #050b17;
   }
   .btn-tertiary:hover {
-    background: var(--color-navy-tint);
+    box-shadow: 0 3px 0 var(--color-navy-tint);
   }
-  .btn-on-navy {
-    background: transparent;
-    color: var(--color-snow);
-    border-color: var(--color-snow);
-  }
-  .btn-on-navy:hover {
-    background: var(--color-snow);
-    color: var(--color-base);
+  .btn:active {
+    transform: translateY(5px);
+    box-shadow: none;
   }
   .btn[disabled],
   .btn[aria-disabled="true"] {
@@ -148,22 +161,20 @@
   }
 
   .h-hero {
-    font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem);
-    line-height: 1.06;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.375rem, 1.1rem + 4.4vw, 5.5rem);
+    line-height: 1.02;
   }
   .h-page {
-    font-size: clamp(1.875rem, 1.35rem + 2vw, 2.625rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    font-size: clamp(2.125rem, 1.2rem + 3.2vw, 4.25rem);
+    line-height: 1.04;
   }
   .h-section {
-    font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
-    line-height: 1.12;
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
+    line-height: 1.06;
   }
   .h-card {
-    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-    line-height: 1.2;
+    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 2rem);
+    line-height: 1.12;
   }
   .lede {
     font-size: 1.125rem;
@@ -171,40 +182,12 @@
   }
   @media (min-width: 768px) {
     .lede {
-      font-size: 1.3125rem;
+      font-size: 1.25rem;
     }
   }
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-snow);
-  }
-  /* A five-point star, as on the tracked tagline under the logo. */
-  .kicker::before {
-    content: "";
-    width: 0.875rem;
-    height: 0.875rem;
-    flex: none;
-    background: currentColor;
-    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  }
-  .kicker-inverse {
-    color: var(--color-snow);
-  }
-  .tagline {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
   .text-link {
-    color: var(--color-snow);
-    text-decoration-color: var(--color-snow);
+    color: var(--color-navy);
+    text-decoration-color: var(--color-navy);
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -212,16 +195,17 @@
     transition: text-decoration-color 0.15s;
   }
   .text-link:hover {
-    text-decoration-color: var(--color-snow);
+    text-decoration-color: var(--color-navy);
     text-decoration-thickness: 2px;
   }
   /* Double rule, as on colonial broadsides and ledgers. */
   .card-top {
-    border-top: 6px double var(--color-snow);
+    border-top: 6px double var(--color-navy);
   }
 
   /* Tap-button groups used by the quote form, scope pickers and filters. */
   .choice {
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -229,8 +213,8 @@
     min-height: 3rem;
     padding: 0.625rem 1rem;
     border: 2px solid var(--color-line);
-    border-radius: 6px;
-    background: var(--color-panel);
+    border-radius: 4px;
+    background: #fff;
     color: var(--color-ink);
     font-weight: 600;
     text-align: center;
@@ -240,14 +224,14 @@
       color 0.12s;
   }
   .choice:hover {
-    border-color: var(--color-snow);
+    border-color: var(--color-navy);
   }
   .choice[aria-pressed="true"],
   .choice[aria-checked="true"],
   .choice[aria-selected="true"] {
-    border-color: var(--color-snow);
-    background: var(--color-snow);
-    color: var(--color-base);
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: #fff;
   }
 
   .field {
@@ -255,14 +239,14 @@
     min-height: 3rem;
     padding: 0.625rem 0.875rem;
     border: 2px solid var(--color-line);
-    border-radius: 6px;
-    background: var(--color-panel);
-    color: var(--color-snow);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--color-navy);
     font-size: 1rem;
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-snow);
+    border-color: var(--color-navy);
   }
   .field[aria-invalid="true"] {
     border-color: var(--color-rose);
@@ -283,7 +267,7 @@
     padding-left: 1.25rem;
   }
   .legal a {
-    color: var(--color-snow);
+    color: var(--color-navy);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -295,4 +279,114 @@
 }
 .zoom-img:hover img {
   transform: scale(1.035);
+}
+
+/* Bevan has one weight; never let the browser fake a bolder one. */
+.font-display,
+h1,
+h2,
+h3 {
+  font-synthesis: none;
+}
+
+/* ---------- 3D film: a sticky stage with the copy scrolling over it ---------- */
+.film {
+  position: relative;
+  touch-action: pan-y;
+  background: #cfe3ee;
+}
+.film-stage {
+  position: sticky;
+  top: var(--header);
+  height: var(--stage);
+  overflow: hidden;
+}
+.film-copy {
+  position: relative;
+  margin-top: calc(-1 * var(--stage));
+}
+.film-hero {
+  min-height: var(--stage);
+  padding: clamp(1.25rem, 5vh, 3.5rem) var(--gutter) 5rem;
+  color: var(--color-navy);
+}
+.film-hero h1 {
+  max-width: 10.5em;
+}
+.film-hero .lede {
+  max-width: 30em;
+  margin-top: 1rem;
+}
+.film-hero-panel > div {
+  width: fit-content;
+  max-width: 37rem;
+  padding: clamp(1.125rem, 2.4vw, 2.25rem);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(12, 25, 48, 0.22);
+}
+.film-hero-panel h1 {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.75rem);
+}
+.film-hint {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--stage) - 4rem);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-navy);
+  font-weight: 700;
+  font-size: 1rem;
+  pointer-events: none;
+}
+.film-stop {
+  height: 190svh;
+}
+.film-step {
+  height: 140svh;
+}
+.film-card {
+  position: sticky;
+  top: var(--header);
+  height: var(--stage);
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--gutter) clamp(1rem, 7vh, 4.5rem);
+}
+.film-card > div {
+  width: 100%;
+  max-width: 30rem;
+  padding: clamp(1.125rem, 2.2vw, 2.125rem);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 18px 40px rgba(12, 25, 48, 0.22);
+}
+.film-card-right {
+  justify-content: flex-end;
+}
+.film-gauge {
+  height: 0.75rem;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #d9dccf;
+}
+.film-gauge i {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+@media (max-width: 767px) {
+  .film-card > div {
+    max-width: none;
+  }
+  .film-hero .lede {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    margin-top: 0.75rem;
+  }
 }

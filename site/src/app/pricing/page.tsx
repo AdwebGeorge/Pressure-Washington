@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
-import PageHero from "@/components/PageHero";
+import SceneHero from "@/components/SceneHero";
 import TrustStrip from "@/components/TrustStrip";
 import FixedVsOnsite from "@/components/pricing/FixedVsOnsite";
 import PriceFactors from "@/components/pricing/PriceFactors";
 import { services } from "@/lib/services";
 import { cardWording } from "@/lib/site";
+import { pageScripts } from "@/scene/scripts";
 
 export const metadata: Metadata = {
   title: "Pressure Washing Prices: How Our Fixed Pricing Works | Pressure Washington",
@@ -48,31 +49,32 @@ const faqs = [
 export default function Pricing() {
   return (
     <>
-      <PageHero
+      <SceneHero
+        script={pageScripts.pricing}
+        poster="/scenes/pricing.jpg"
+        alt="A 3D model of a house and its driveway, waiting to be washed"
         crumbs={[{ href: "/pricing", label: "How pricing works" }]}
-        title="Pressure washing prices: one fixed figure, before we arrive."
-        lead="You get a single price for your home the same day you ask, not a range. Here's exactly what sets it, and what never changes it afterwards."
-        image="/images/pricing.jpg"
-        imageAlt="Single-story home with a two-car garage and a green lawn"
+        title="One price, and it stays put"
+        lead="Pressure washing prices here are a single figure, given the same day you ask. This is what sets yours, and what never changes it afterwards."
       />
       <TrustStrip />
 
-      <section className="wrap py-20 lg:py-28">
+      <section className="px-[var(--gutter)] py-20 lg:py-28">
         <PriceFactors services={services.map((s) => ({ slug: s.slug, name: s.name, formKey: s.formKey, scope: s.scope }))} />
       </section>
 
       <section className="bg-panel py-20 lg:py-28">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div className="px-[var(--gutter)] grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
             <h2 className="h-section max-w-[16ch]">What never changes the price.</h2>
             <p className="mt-4 max-w-[46ch] text-ink/85">
               Once you have your price, it&apos;s fixed. None of these move it by a dollar.
             </p>
           </div>
-          <ul className="border-t-2 border-snow">
+          <ul className="border-t-2 border-navy">
             {never.map((n) => (
-              <li key={n} className="flex items-center gap-4 border-b border-line py-4 font-display text-xl font-bold text-snow">
-                <Icon name="x" className="size-6 shrink-0 text-snow" strokeWidth={2.4} />
+              <li key={n} className="flex items-center gap-4 border-b border-line py-4 font-display text-xl font-bold text-navy">
+                <Icon name="x" className="size-6 shrink-0 text-navy" strokeWidth={2.4} />
                 {n}
               </li>
             ))}
@@ -80,14 +82,14 @@ export default function Pricing() {
         </div>
       </section>
 
-      <section className="wrap py-20 lg:py-28">
+      <section className="px-[var(--gutter)] py-20 lg:py-28">
         <h2 className="h-section mb-8 max-w-[22ch]">Two ways to price a wash.</h2>
         <FixedVsOnsite />
       </section>
 
       <section className="border-t border-line">
-        <div className="wrap grid gap-8 py-16 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
-          <Icon name="shield" className="size-16 text-snow" strokeWidth={1.3} />
+        <div className="px-[var(--gutter)] grid gap-8 py-16 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
+          <Icon name="shield" className="size-16 text-navy" strokeWidth={1.3} />
           <div>
             <h2 className="h-card">Paying for your job</h2>
             <p className="mt-2 max-w-[70ch] text-ink/85">{cardWording}</p>
@@ -96,9 +98,9 @@ export default function Pricing() {
       </section>
 
       <div className="border-t border-line">
-        <Faq items={faqs} group="pricing-faq" title="Pricing: questions" />
+        <Faq items={faqs} group="pricing-faq" title="Pricing questions" />
       </div>
-      <CtaBand title="Get your exact price today." />
+      <CtaBand title="Get your exact price today" />
     </>
   );
 }

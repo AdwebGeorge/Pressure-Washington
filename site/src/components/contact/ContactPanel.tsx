@@ -44,7 +44,7 @@ export default function ContactPanel() {
 
   return (
     <div>
-      <p className="flex items-center gap-3 font-semibold text-snow" aria-live="polite">
+      <p className="flex items-center gap-3 font-semibold text-navy" aria-live="polite">
         <span className={`size-3 rounded-full ${open === null ? "bg-line" : open ? "bg-navy" : "bg-accent"}`} />
         {open === null ? "Checking our hours…" : open ? "We're open now. Call and you'll get a price today." : "We're closed right now. Leave a message and we'll call you back with a price."}
       </p>
@@ -52,13 +52,13 @@ export default function ContactPanel() {
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {tiles.map((t) => (
           <li key={t.key} className="card-top flex flex-col bg-panel p-6">
-            <Icon name={t.icon} className="size-8 text-snow" strokeWidth={1.6} />
-            <p className="mt-3 font-display text-2xl font-bold text-snow">{t.key}</p>
+            <Icon name={t.icon} className="size-8 text-navy" strokeWidth={1.6} />
+            <p className="mt-3 font-display text-2xl font-bold text-navy">{t.key}</p>
             <p className="text-[0.95rem] text-ink/80">{t.note}</p>
-            <a href={t.href} onClick={() => track(t.event, { from: "contact" })} className="mt-4 break-all font-semibold text-snow underline underline-offset-4 hover:text-snow">
+            <a href={t.href} onClick={() => track(t.event, { from: "contact" })} className="mt-4 break-all font-semibold text-navy underline underline-offset-4">
               {t.value}
             </a>
-            <button type="button" onClick={() => copy(t.key, t.value)} className="mt-4 flex items-center gap-2 self-start text-[0.9rem] font-semibold text-snow hover:text-snow">
+            <button type="button" onClick={() => copy(t.key, t.value)} className="mt-4 flex items-center gap-2 self-start text-[0.9rem] font-semibold text-navy">
               <Icon name={copied === t.key ? "check" : "copy"} className="size-4" strokeWidth={2} />
               {copied === t.key ? "Copied" : "Copy"}
             </button>

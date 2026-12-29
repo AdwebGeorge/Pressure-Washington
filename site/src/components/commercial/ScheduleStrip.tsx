@@ -29,13 +29,13 @@ export default function ScheduleStrip() {
           return (
             <li key={m} className={`flex h-20 flex-col justify-between p-2 transition-colors duration-300 ${on ? "bg-navy text-white" : "bg-base text-muted"}`}>
               <span className="text-[0.82rem] font-semibold">{m}</span>
-              <span className={`font-display text-lg font-bold leading-none ${on ? "" : "opacity-0"}`}>Visit</span>
+              <span className={`font-display text-[0.8rem] font-bold sm:text-lg leading-none ${on ? "" : "opacity-0"}`}>Visit</span>
             </li>
           );
         })}
       </ol>
       <p className="mt-6 max-w-[60ch] text-ink/85" aria-live="polite">
-        <span className="font-display text-2xl font-bold text-snow">
+        <span className="font-display text-2xl font-bold text-navy">
           {plan.visits.length} {plan.visits.length === 1 ? "visit" : "visits"} a year.{" "}
         </span>
         {plan.note}

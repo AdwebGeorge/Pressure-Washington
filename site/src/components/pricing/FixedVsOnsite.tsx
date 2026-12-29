@@ -42,14 +42,14 @@ export default function FixedVsOnsite() {
       </div>
       <ol className="mt-8 grid gap-6 md:grid-cols-4" aria-live="polite">
         {w.steps.map((s, i) => (
-          <li key={s.t} className={`border-t-2 pt-4 ${w.good ? "border-snow" : "border-line"}`}>
-            <span className={`font-display text-4xl font-bold ${w.good ? "text-snow" : "text-muted"}`}>{i + 1}</span>
-            <p className="mt-2 font-display text-xl font-bold text-snow">{s.t}</p>
+          <li key={s.t} className={`border-t-2 pt-4 ${w.good ? "border-navy" : "border-line"}`}>
+            <span className={`font-display text-4xl font-bold ${w.good ? "text-navy" : "text-muted"}`}>{i + 1}</span>
+            <p className="mt-2 font-display text-xl font-bold text-navy">{s.t}</p>
             <p className="mt-1.5 text-ink/80">{s.b}</p>
           </li>
         ))}
       </ol>
-      <p className={`mt-8 flex items-center gap-3 border-l-[3px] bg-base p-4 font-display text-xl font-bold ${w.good ? "border-snow text-snow" : "border-accent text-snow"}`}>
+      <p className={`mt-8 flex items-center gap-3 border-2 bg-base p-4 font-display text-xl font-bold ${w.good ? "border-navy text-navy" : "border-accent text-navy"}`}>
         <Icon name={w.good ? "check" : "x"} className="size-6 shrink-0" strokeWidth={2.4} />
         {w.end}
       </p>

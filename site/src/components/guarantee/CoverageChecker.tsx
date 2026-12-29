@@ -27,7 +27,7 @@ export default function CoverageChecker() {
               type="button"
               aria-pressed={i === n}
               onClick={() => setI(n)}
-              className={`flex w-full items-center justify-between gap-4 border-2 px-4 py-3 text-left font-semibold transition-colors ${i === n ? "border-snow bg-navy text-white" : "border-line bg-base text-snow hover:border-snow"}`}
+              className={`flex w-full items-center justify-between gap-4 border-2 px-4 py-3 text-left font-semibold transition-colors ${i === n ? "border-navy bg-navy text-white" : "border-line bg-base text-navy hover:border-navy"}`}
             >
               {c.q}
               <Icon name="arrow" className="size-5 shrink-0" strokeWidth={2} />
@@ -37,12 +37,12 @@ export default function CoverageChecker() {
       </ul>
       <div className="self-start lg:sticky lg:top-28" aria-live="polite">
         {i !== null ? (
-          <div className={`border-t-[3px] bg-panel p-6 md:p-8 ${cases[i].covered === false ? "border-accent" : "border-snow"}`}>
-            <p className={`flex items-center gap-3 font-display text-3xl font-bold ${cases[i].covered === false ? "text-snow" : "text-snow"}`}>
+          <div className={`border-t-[3px] bg-panel p-6 md:p-8 ${cases[i].covered === false ? "border-accent" : "border-navy"}`}>
+            <p className={`flex items-center gap-3 font-display text-3xl font-bold ${cases[i].covered === false ? "text-navy" : "text-navy"}`}>
               <Icon name={cases[i].covered === false ? "x" : cases[i].covered ? "check" : "shield"} className="size-8" strokeWidth={2.2} />
               {cases[i].covered === false ? "Not a redo" : cases[i].covered ? "Free redo" : "We take care of it"}
             </p>
-            <p className="mt-2 font-semibold text-snow">{cases[i].q}</p>
+            <p className="mt-2 font-semibold text-navy">{cases[i].q}</p>
             <p className="mt-3 text-ink/85">{cases[i].a}</p>
           </div>
         ) : null}

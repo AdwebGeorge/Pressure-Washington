@@ -166,7 +166,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
   if (status === "sent") {
     return (
       <div className="card-top bg-panel p-8 md:p-12">
-        <Icon name="check" className="size-12 text-snow" strokeWidth={2} />
+        <Icon name="check" className="size-12 text-navy" strokeWidth={2} />
         <h2 ref={headingRef} tabIndex={-1} className="h-page mt-4 outline-none">
           {mode === "bid" ? "Got it. We'll call you today about your bid." : "Got it. We'll call you today with a price."}
         </h2>
@@ -186,7 +186,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
           {steps.map((s, i) => (
             <li key={s} aria-current={i === stepIdx ? "step" : undefined}>
               <span className={`block h-1.5 ${i < stepIdx ? "bg-navy" : i === stepIdx ? "bg-accent" : "bg-navy-tint"}`} />
-              <span className={`mt-2 hidden text-[0.82rem] font-semibold sm:block ${i === stepIdx ? "text-snow" : "text-muted"}`}>
+              <span className={`mt-2 hidden text-[0.82rem] font-semibold sm:block ${i === stepIdx ? "text-navy" : "text-muted"}`}>
                 {i + 1}. {stepTitles[s]}
               </span>
             </li>
@@ -209,7 +209,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
                     type="button"
                     aria-pressed={on}
                     onClick={() => setServiceList((l) => (l.includes(o.key) ? l.filter((x) => x !== o.key) : [...l, o.key]))}
-                    className={`group flex flex-col overflow-hidden border-2 bg-base text-left transition-colors ${on ? "border-snow" : "border-line hover:border-snow"}`}
+                    className={`group flex flex-col overflow-hidden border-2 bg-base text-left transition-colors ${on ? "border-navy" : "border-line hover:border-navy"}`}
                   >
                     <span className="relative block aspect-[4/3] bg-navy">
                       {o.image ? (
@@ -218,19 +218,19 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
                         <span className="flex size-full items-center justify-center font-display text-4xl font-bold text-white">?</span>
                       )}
                       <span
-                        className={`absolute right-2 top-2 flex size-7 items-center justify-center rounded-full border-2 ${on ? "border-snow bg-navy text-white" : "border-white bg-white/0 text-transparent"}`}
+                        className={`absolute right-2 top-2 flex size-7 items-center justify-center rounded-full border-2 ${on ? "border-navy bg-navy text-white" : "border-white bg-white/0 text-transparent"}`}
                       >
                         <Icon name="check" className="size-4" strokeWidth={3} />
                       </span>
                     </span>
-                    <span className={`block px-3 py-2.5 text-[0.95rem] font-semibold ${on ? "bg-navy text-white" : "text-snow"}`}>{o.label}</span>
+                    <span className={`block px-3 py-2.5 text-[0.95rem] font-semibold ${on ? "bg-navy text-white" : "text-navy"}`}>{o.label}</span>
                   </button>
                 );
               })}
             </div>
             {errors.services ? <p className="mt-3 font-semibold text-rose">{errors.services}</p> : null}
             {mode === "bid" ? (
-              <p className="mt-4 border-l-[3px] border-snow bg-panel p-3 text-[0.95rem]">
+              <p className="mt-4 border-2 border-navy bg-panel p-3 text-[0.95rem]">
                 Commercial property makes this a bid request. We&apos;ll talk through the property when we call.
               </p>
             ) : null}
@@ -275,7 +275,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
               <input id="q-website" tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => setContact({ ...contact, website: e.target.value })} />
             </div>
             {status === "error" ? (
-              <p className="border-l-[3px] border-accent bg-panel p-3 font-semibold text-rose">
+              <p className="border-2 border-accent bg-panel p-3 font-semibold text-rose">
                 That didn&apos;t send. Try again, or call {site.phone.display}.
               </p>
             ) : null}
@@ -285,7 +285,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
         <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
           {stepIdx > 0 ? (
             <button type="button" onClick={back} className="btn btn-tertiary">
-              <Icon name="arrow" className="size-5 rotate-180" strokeWidth={2} /> Back
+               Back
             </button>
           ) : null}
           {step === "contact" ? (
@@ -295,7 +295,6 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
           ) : (
             <button type="button" onClick={next} className="btn btn-primary">
               Next
-              <Icon name="arrow" className="size-5" strokeWidth={2} />
             </button>
           )}
           <span className="ml-auto text-[0.9rem] text-muted">
@@ -312,7 +311,7 @@ export default function QuoteForm({ initialMode = "home" }: { initialMode?: Mode
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block font-semibold text-snow">
+      <label htmlFor={id} className="mb-1.5 block font-semibold text-navy">
         {label}
       </label>
       {children}
@@ -324,7 +323,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
 function Choices({ label, options, value, onChange, error }: { label: string; options: Option[]; value?: string; onChange: (v: string) => void; error?: string }) {
   return (
     <fieldset>
-      <legend className="font-semibold text-snow">{label}</legend>
+      <legend className="font-semibold text-navy">{label}</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {options.map((o) => (
           <button key={o.key} type="button" aria-pressed={value === o.key} onClick={() => onChange(o.key)} className="choice flex-col gap-0 text-[0.95rem]">
@@ -341,7 +340,7 @@ function Choices({ label, options, value, onChange, error }: { label: string; op
 function Consent({ id, checked, onChange, text, links = false }: { id: string; checked: boolean; onChange: (v: boolean) => void; text: string; links?: boolean }) {
   return (
     <div className="flex items-start gap-3 bg-panel p-4">
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 size-5 shrink-0 accent-[#f4f5f7]" />
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 size-5 shrink-0 accent-navy" />
       <label htmlFor={id} className="text-[0.88rem] leading-relaxed text-ink/85">
         {text}
         {links ? (
@@ -392,7 +391,7 @@ function Summary({
   return (
     <aside className="self-start lg:sticky lg:top-28">
       <div className="card-top bg-panel p-6">
-        <p className="font-display text-2xl font-bold text-snow">{mode === "bid" ? "Your bid request" : "Your job"}</p>
+        <p className="font-display text-2xl font-bold text-navy">{mode === "bid" ? "Your bid request" : "Your job"}</p>
         {serviceList.length ? (
           <ul className="mt-3 flex flex-wrap gap-2">
             {serviceList.map((k) => (
@@ -409,14 +408,14 @@ function Summary({
             {shown.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 border-b border-line pb-1.5">
                 <dt className="text-muted">{k}</dt>
-                <dd className="text-right font-semibold text-snow">{v}</dd>
+                <dd className="text-right font-semibold text-navy">{v}</dd>
               </div>
             ))}
           </dl>
         ) : null}
       </div>
       <div className="mt-6 px-1">
-        <p className="font-semibold text-snow">What happens next</p>
+        <p className="font-semibold text-navy">What happens next</p>
         <ol className="mt-3 grid gap-3 text-[0.95rem]">
           {[
             mode === "bid" ? "We call you today to talk through the property." : "We call you today with one fixed price.",
@@ -424,12 +423,12 @@ function Summary({
             "An insured crew does the job, and you have 7 days to ask for a free redo.",
           ].map((t, i) => (
             <li key={t} className="flex gap-3">
-              <span className="font-display text-xl font-bold leading-none text-snow">{i + 1}</span>
+              <span className="font-display text-xl font-bold leading-none text-navy">{i + 1}</span>
               <span className="text-ink/85">{t}</span>
             </li>
           ))}
         </ol>
-        <a href={telHref} onClick={() => track("tap_to_call", { from: "quote_summary" })} className="mt-6 flex items-center gap-2 font-semibold text-snow hover:text-snow">
+        <a href={telHref} onClick={() => track("tap_to_call", { from: "quote_summary" })} className="mt-6 flex items-center gap-2 font-semibold text-navy">
           <Icon name="phone" className="size-5" /> Rather talk? {site.phone.display}
         </a>
       </div>

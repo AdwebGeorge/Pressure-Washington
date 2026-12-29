@@ -33,7 +33,7 @@ export default function RedoTimeline() {
               tabIndex={-1}
               onClick={() => setDay(d)}
               className={`flex h-16 w-full flex-col items-center justify-center transition-colors md:h-20 ${
-                d === day ? (d <= 7 ? "bg-accent text-white" : "bg-muted text-base") : d <= 7 ? "bg-navy text-white hover:bg-navy-deep" : "bg-navy-tint text-muted"
+                d === day ? (d <= 7 ? "bg-accent text-white" : "bg-muted text-white") : d <= 7 ? "bg-navy text-white hover:bg-navy-deep" : "bg-navy-tint text-muted"
               }`}
             >
               <span className="text-[0.7rem] font-semibold md:text-[0.8rem]">{d === 0 ? "Job" : "Day"}</span>
@@ -42,14 +42,14 @@ export default function RedoTimeline() {
           </li>
         ))}
       </ol>
-      <label htmlFor="redo-day" className="mt-6 block font-semibold text-snow">
+      <label htmlFor="redo-day" className="mt-6 block font-semibold text-navy">
         Days since your job: {day}
       </label>
-      <input id="redo-day" type="range" min={0} max={10} value={day} onChange={(e) => setDay(Number(e.target.value))} className="mt-2 w-full accent-[#f4f5f7]" aria-valuetext={s.title} />
-      <div className={`mt-6 flex items-start gap-4 border-l-[3px] bg-base p-5 ${s.inside ? "border-snow" : "border-accent"}`} aria-live="polite">
-        <Icon name={s.inside ? "redo" : "clock"} className="mt-1 size-7 shrink-0 text-snow" />
+      <input id="redo-day" type="range" min={0} max={10} value={day} onChange={(e) => setDay(Number(e.target.value))} className="mt-2 w-full accent-navy" aria-valuetext={s.title} />
+      <div className={`mt-6 flex items-start gap-4 border-2 bg-base p-5 ${s.inside ? "border-navy" : "border-accent"}`} aria-live="polite">
+        <Icon name={s.inside ? "redo" : "clock"} className="mt-1 size-7 shrink-0 text-navy" />
         <div>
-          <p className="font-display text-2xl font-bold text-snow">{s.title}</p>
+          <p className="font-display text-2xl font-bold text-navy">{s.title}</p>
           <p className="mt-1 max-w-[60ch] text-ink/85">{s.body}</p>
         </div>
       </div>
