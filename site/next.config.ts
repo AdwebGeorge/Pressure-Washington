@@ -3,13 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // Kept out of search results at every address until the real phone number is in and the forms deliver.
-  // At launch, add this line to the rule so that only the temporary address stays hidden:
-  //   has: [{ type: "host", value: "pressure-washington.vercel.app" }],
+  // The temporary Vercel address stays out of search results. The real domain is not affected.
   async headers() {
     return [
       {
         source: "/:path*",
+        has: [{ type: "host", value: "pressure-washington.vercel.app" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
     ];
