@@ -3,6 +3,7 @@ import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
 import TrustStrip from "@/components/TrustStrip";
+import Owner from "@/components/about/Owner";
 import HomeFilm from "@/components/home/HomeFilm";
 import ServiceIndex from "@/components/home/ServiceIndex";
 import { navServices } from "@/lib/services";
@@ -72,6 +73,8 @@ export default function Home() {
           What sets the price
         </Link>
       </section>
+
+      <Owner short />
 
       <Faq items={faqs} group="home-faq" />
       <CtaBand

@@ -30,7 +30,7 @@ export default function SiteFooter() {
           <p className="mt-6 max-w-xs text-white/80">
             The Wright way to wash.
           </p>
-          <div className="mt-6 grid gap-2">
+          <div className="mt-6 grid gap-5">
             <a href={telHref} className="tap flex items-center gap-3 font-semibold hover:underline">
               <Icon name="phone" className="size-5" /> {site.phone.display}
             </a>

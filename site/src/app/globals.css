@@ -715,6 +715,11 @@ h3 {
 .flag-menu-canton > span {
   position: relative;
 }
+/* No stars behind the slogan, so it stays easy to read. */
+.flag-menu-canton > span:last-child {
+  background: #1c2b4a;
+  box-shadow: 0 0 0.5rem 0.875rem #1c2b4a;
+}
 .flag-menu-jet {
   left: 99%;
   top: -6%;
