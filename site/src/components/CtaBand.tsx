@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import Icon from "./Icon";
 import { site, telHref } from "@/lib/site";
 
 export default function CtaBand({
-  title = "Get your price today.",
+  title = "Get your price today",
   body = "Call, text or send a few photos. We'll quote a fixed price today, and you pick the day.",
   href = "/get-your-price",
   label = "Get your price",
@@ -15,23 +13,19 @@ export default function CtaBand({
   label?: string;
 }) {
   return (
-    <section className="border-t border-line bg-panel">
-      <div className="wrap grid items-stretch gap-10 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-0">
-        <div className="flex flex-col justify-center lg:py-24">
-          <h2 className="h-page max-w-[16ch]">{title}</h2>
-          <p className="lede mt-5 max-w-[46ch] text-ink/85">{body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={href} className="btn btn-primary">
+    <section className="bg-accent text-white">
+      <div className="grid gap-8 px-[var(--gutter)] py-16 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-end lg:py-24">
+        <h2 className="max-w-[11em] text-[clamp(2.25rem,1rem+4.4vw,5rem)] leading-[1.02] text-white">{title}</h2>
+        <div>
+          <p className="lede max-w-[34ch]">{body}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href={href} className="btn btn-on-red">
               {label}
-              <Icon name="arrow" className="size-5" strokeWidth={2} />
             </Link>
-            <a href={telHref} className="btn btn-tertiary">
-              <Icon name="phone" className="size-5" /> Call {site.phone.display}
+            <a href={telHref} className="tap font-bold underline underline-offset-4">
+              Call {site.phone.display}
             </a>
           </div>
-        </div>
-        <div className="relative min-h-[16rem] overflow-hidden lg:min-h-full">
-          <Image src="/images/about.jpg" alt="Front of a home with red roses under the windows" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
         </div>
       </div>
     </section>

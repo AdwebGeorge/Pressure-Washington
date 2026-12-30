@@ -28,7 +28,7 @@ export default function CreditsGrid({ credits }: { credits: Credit[] }) {
                   <Image src={c.file} alt={c.title} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover" />
                 </span>
                 <span className="block p-4">
-                  <span className="block font-semibold text-snow">{c.title}</span>
+                  <span className="block font-semibold text-navy">{c.title}</span>
                   <span className="block text-[0.9rem] text-muted">
                     {c.creator} · {c.license}
                   </span>

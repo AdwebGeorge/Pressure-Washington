@@ -18,10 +18,10 @@ npm run build
 
 | Item | Where |
 | --- | --- |
-| Phone number, email and hours are placeholders | `src/lib/site.ts` |
+| Phone number and hours are placeholders | `src/lib/site.ts` |
 | Photos are openly licensed placeholders, not job photos | `public/images/`, `src/lib/credits.ts` |
 | Logo is a text wordmark until the lockups arrive | `src/components/Wordmark.tsx` |
-| Quote and contact forms validate and return OK but go nowhere | `src/app/api/quote/route.ts`, `src/app/api/contact/route.ts` |
+| Quote and contact forms email the owners through Resend once `RESEND_API_KEY`, `LEAD_EMAIL_TO` and `LEAD_EMAIL_FROM` are set. Until then they show the customer an error | `.env.example`, `src/lib/notify.ts` |
 | Photo uploads are previewed but not stored | `src/components/quote/QuoteForm.tsx` |
 | Terms, privacy and SMS terms are drafts and carry a visible draft notice | `src/components/legal/LegalDoc.tsx` |
 | Analytics events are pushed to `dataLayer` only | `src/lib/track.ts` |

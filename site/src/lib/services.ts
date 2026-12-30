@@ -56,7 +56,7 @@ export const services: Service[] = [
     title: "House Washing: Fixed Price, Insured Crews | Pressure Washington",
     metaDescription:
       "Fixed-price house washing. A low-pressure soft wash for vinyl, brick, stucco and Hardie, with eaves and soffits included. Insured crews and a 7-day redo guarantee. Get your price today.",
-    h1: "House washing: fixed price, insured crews, guaranteed.",
+    h1: "House washing without the blasting",
     lead: "Green streaks, black algae and years of humidity come off without blasting your siding. Tell us your stories and size, get a fixed price today, and pick your day.",
     image: "/images/house-washing.jpg",
     imageAlt: "Two-story home with light siding, dormer windows and a covered front porch",
@@ -137,7 +137,7 @@ export const services: Service[] = [
     title: "Roof Cleaning: Fixed Price, Insured Crews | Pressure Washington",
     metaDescription:
       "Fixed-price roof cleaning with a soft wash, never high pressure. Black streaks and algae removed from shingle, tile and metal roofs. Insured crews, 7-day redo guarantee. Get your price today.",
-    h1: "Roof cleaning: fixed price, insured crews, guaranteed.",
+    h1: "Roof cleaning that goes easy on shingles",
     lead: "Those black streaks are algae, and they come off without a pressure washer. We soft wash roofs only, so your shingles keep their protective granules.",
     image: "/images/roof-cleaning.jpg",
     imageAlt: "Crew member soft washing a roof, seen from above",
@@ -212,7 +212,7 @@ export const services: Service[] = [
     title: "Driveway Cleaning: Fixed Price, Insured Crews | Pressure Washington",
     metaDescription:
       "Fixed-price driveway and concrete cleaning. Driveways, walkways, sidewalks, steps and porches pressure washed, stains pre-treated. Insured crews, 7-day redo guarantee. Get your price today.",
-    h1: "Driveway cleaning: fixed price, insured crews, guaranteed.",
+    h1: "Driveway cleaning, edge to edge",
     lead: "Tire marks, mildew and years of dirt come up in an afternoon. Tell us how many cars your driveway fits and get a fixed price today.",
     image: "/images/driveway-cleaning.jpg",
     imageAlt: "Two-car garage with a wide concrete driveway and a palm tree",
@@ -284,7 +284,7 @@ export const services: Service[] = [
     title: "Patio, Paver & Pool Deck Cleaning: Fixed Price | Pressure Washington",
     metaDescription:
       "Fixed-price patio, paver and pool deck cleaning at reduced pressure for pavers and natural stone. Insured crews and a 7-day redo guarantee. Get your price today.",
-    h1: "Patio and pool deck cleaning: fixed price, insured crews, guaranteed.",
+    h1: "Patio cleaning before the next cookout",
     lead: "Slippery algae, dark joints and faded pavers, cleaned at the right pressure for the surface. Pick a size and get a fixed price today.",
     image: "/images/patio-cleaning.jpg",
     imageAlt: "Backyard pool with a paver deck and lounge chairs",
@@ -348,8 +348,8 @@ export const services: Service[] = [
     title: "Deck Cleaning: Fixed Price, Insured Crews | Pressure Washington",
     metaDescription:
       "Fixed-price deck cleaning for wood and composite decks, at reduced pressure that won't raise the grain. Insured crews and a 7-day redo guarantee. Get your price today.",
-    h1: "Deck cleaning: fixed price, insured crews, guaranteed.",
-    lead: "Grey boards, green film and slippery steps, cleaned at a pressure that won't raise or splinter the wood. Send a photo and get a fixed price today.",
+    h1: "Deck cleaning that follows the grain",
+    lead: "Gray boards, green film and slippery steps, cleaned at a pressure that won't raise or splinter the wood. Send a photo and get a fixed price today.",
     image: "/images/deck-cleaning.jpg",
     imageAlt: "Wooden deck with an outdoor table and chairs",
     secondImage: {
@@ -382,7 +382,7 @@ export const services: Service[] = [
     },
     process: [
       { title: "Clear", body: "Furniture and grills come off the deck before the crew starts." },
-      { title: "Treat", body: "A cleaner suited to the boards goes on to loosen algae, mildew and grey." },
+      { title: "Treat", body: "A cleaner suited to the boards goes on to loosen algae, mildew and gray." },
       { title: "Wash", body: "Reduced pressure, following the grain, so the wood isn't marked." },
       { title: "Rinse", body: "Boards, steps and railings rinsed clean and left to dry." },
     ],
@@ -408,8 +408,8 @@ export const services: Service[] = [
     title: "Fence Cleaning: Fixed Price, Insured Crews | Pressure Washington",
     metaDescription:
       "Fixed-price fence cleaning for wood and vinyl fences. Reduced pressure on wood, soft wash on vinyl. Insured crews and a 7-day redo guarantee. Get your price today.",
-    h1: "Fence cleaning: fixed price, insured crews, guaranteed.",
-    lead: "Grey wood and green vinyl, bright again. Tell us roughly how long your fence is and get a fixed price today.",
+    h1: "Fence cleaning, down to the real wood",
+    lead: "Gray wood and green vinyl, bright again. Tell us roughly how long your fence is and get a fixed price today.",
     image: "/images/fence-cleaning.jpg",
     imageAlt: "Wooden privacy fence boards with a climbing vine",
     secondImage: {
@@ -467,7 +467,7 @@ export const services: Service[] = [
     title: "Gutter Cleaning: Fixed Price, Insured Crews | Pressure Washington",
     metaDescription:
       "Fixed-price gutter cleaning. Every run cleared and downspouts flushed, priced by stories and quoted the same day. Insured crews and a 7-day redo guarantee. Get your price today.",
-    h1: "Gutter cleaning: fixed price, insured crews, guaranteed.",
+    h1: "Gutter cleaning, down to the downspout",
     lead: "Leaves, seeds and sludge out of every gutter, and the downspouts flushed. Priced by stories and quoted the same day.",
     image: "/images/gutter-cleaning.jpg",
     imageAlt: "Close-up of a roof gutter and downspout outlet",

@@ -24,7 +24,7 @@ export default function PromiseCards() {
               type="button"
               aria-expanded={on}
               onClick={() => toggle(i)}
-              className={`flex h-full min-h-[14rem] w-full flex-col border-t-[3px] p-6 text-left transition-colors duration-300 ${on ? "border-accent bg-navy text-white" : "border-snow bg-panel text-snow hover:bg-navy-tint"}`}
+              className={`flex h-full min-h-[14rem] w-full flex-col border-t-[3px] p-6 text-left transition-colors duration-300 ${on ? "border-accent bg-navy text-white" : "border-navy bg-panel text-navy hover:bg-navy-tint"}`}
             >
               <Icon name={p.icon} className="size-8" strokeWidth={1.6} />
               <span className="mt-4 block font-display text-2xl font-bold">{p.promise}</span>

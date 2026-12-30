@@ -6,10 +6,10 @@ export default function GuaranteeSeal({ className = "" }: { className?: string }
         <path id="seal-top" d="M 40 160 A 120 120 0 0 1 280 160" />
         <path id="seal-bottom" d="M 26 160 A 134 134 0 0 0 294 160" />
       </defs>
-      <circle cx="160" cy="160" r="156" fill="#0b1220" stroke="#f4f5f7" strokeWidth="5" />
+      <circle cx="160" cy="160" r="156" fill="#14233f" stroke="#f4f5f7" strokeWidth="5" />
       <circle cx="160" cy="160" r="147" fill="none" stroke="#f4f5f7" strokeWidth="1.5" />
-      <circle cx="160" cy="160" r="106" fill="#1b2a49" />
-      <text fill="#f4f5f7" fontFamily="var(--font-display)" fontWeight="700" fontSize="23" letterSpacing="2.5" textAnchor="middle">
+      <circle cx="160" cy="160" r="106" fill="#b22234" />
+      <text fill="#f4f5f7" fontFamily="var(--font-display)" fontWeight="700" fontSize="23" letterSpacing="1" textAnchor="middle">
         <textPath href="#seal-top" startOffset="50%">
           7-DAY REDO GUARANTEE
         </textPath>

@@ -44,7 +44,7 @@ export default function ScopePicker({ formKey, serviceName, intro, questions, ph
         <div className="mt-8 grid gap-8">
           {questions.map((q) => (
             <fieldset key={q.param}>
-              <legend className="font-semibold text-snow">{q.label}</legend>
+              <legend className="font-semibold text-navy">{q.label}</legend>
               <div className="mt-3 flex flex-wrap gap-2">
                 {q.options.map((o) => (
                   <button
@@ -65,7 +65,7 @@ export default function ScopePicker({ formKey, serviceName, intro, questions, ph
       </div>
 
       <aside className="card-top self-start bg-panel p-6 md:p-8" aria-live="polite">
-        <p className="font-display text-2xl font-bold text-snow">Your {serviceName.toLowerCase()}</p>
+        <p className="font-display text-2xl font-bold text-navy">Your {serviceName.toLowerCase()}</p>
         <dl className="mt-4 grid gap-2 text-[0.97rem]">
           {questions.map((q) => {
             const v = answers[q.param];
@@ -73,14 +73,14 @@ export default function ScopePicker({ formKey, serviceName, intro, questions, ph
             return (
               <div key={q.param} className="flex justify-between gap-4 border-b border-line pb-2">
                 <dt className="text-muted">{q.label.replace("?", "")}</dt>
-                <dd className={`text-right font-semibold ${label ? "text-snow" : "text-muted/70"}`}>{q.param in answers && label ? label : "Not picked"}</dd>
+                <dd className={`text-right font-semibold ${label ? "text-navy" : "text-muted/70"}`}>{q.param in answers && label ? label : "Not picked"}</dd>
               </div>
             );
           })}
         </dl>
 
-        <div className={`mt-5 flex items-start gap-3 border-l-[3px] p-3 ${photo ? "border-accent bg-base" : "border-snow bg-base"}`}>
-          <Icon name={photo ? "camera" : "phone"} className="mt-0.5 size-5 shrink-0 text-snow" />
+        <div className={`mt-5 flex items-start gap-3 border-2 p-3 ${photo ? "border-accent bg-base" : "border-navy bg-base"}`}>
+          <Icon name={photo ? "camera" : "phone"} className="mt-0.5 size-5 shrink-0 text-navy" />
           <p className="text-[0.95rem]">
             {photo
               ? alwaysPhoto ?? "This one needs a quick photo or satellite check before the price is fixed. Add photos in the form, or we'll look while you're on the phone."
@@ -88,7 +88,7 @@ export default function ScopePicker({ formKey, serviceName, intro, questions, ph
           </p>
         </div>
 
-        <p className="mt-5 text-[0.9rem] font-semibold text-snow">What sets the price</p>
+        <p className="mt-5 text-[0.9rem] font-semibold text-navy">What sets the price</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {setBy.map((s) => (
             <li key={s} className="rounded-sm border border-line bg-base px-2.5 py-1 text-[0.85rem]">
@@ -99,7 +99,6 @@ export default function ScopePicker({ formKey, serviceName, intro, questions, ph
 
         <Link href={href} className="btn btn-primary mt-6 w-full">
           {complete ? "Get this exact price today" : "Get your price"}
-          <Icon name="arrow" className="size-5" strokeWidth={2} />
         </Link>
         <p className="mt-3 text-center text-[0.85rem] text-muted">
           {answered.length ? "Your answers carry over to the form." : "Pick your answers, or skip straight to the form."}

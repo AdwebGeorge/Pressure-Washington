@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
-import PageHero from "@/components/PageHero";
+import SceneHero from "@/components/SceneHero";
 import TrustStrip from "@/components/TrustStrip";
 import CoverageChecker from "@/components/guarantee/CoverageChecker";
 import RedoTimeline from "@/components/guarantee/RedoTimeline";
+import { pageScripts } from "@/scene/scripts";
 
 export const metadata: Metadata = {
   title: "7-Day Redo Guarantee | Pressure Washington",
@@ -22,30 +23,31 @@ const claim = [
 export default function Guarantee() {
   return (
     <>
-      <PageHero
+      <SceneHero
+        wash="house"
+        script={pageScripts.guarantee}
+        poster="/scenes/guarantee.jpg"
+        alt="A Pressure Washington crew member washing the front of a house"
         crumbs={[{ href: "/guarantee", label: "Guarantee" }]}
-        title="The 7-day redo guarantee."
-        lead="If anything isn't right, tell us within 7 days and we'll redo it free. No forms, no arguing about it."
-        image="/images/guarantee.jpg"
-        imageAlt="Single-story home with green siding and a stone front"
+        title="If it isn't right, we redo it free"
+        lead="That's the 7-day redo guarantee. Tell us within 7 days of the job and we'll come back and fix it."
       />
       <TrustStrip />
 
       <section className="bg-panel py-20 lg:py-28">
-        <div className="wrap">
+        <div className="px-[var(--gutter)]">
           <h2 className="h-section max-w-[22ch]">Seven days, starting when the crew packs up.</h2>
           <p className="mb-10 mt-3 max-w-[56ch] text-ink/85">Drag the slider or tap a day to see where you stand.</p>
           <RedoTimeline />
         </div>
       </section>
 
-      <section className="wrap py-20 lg:py-28">
+      <section className="px-[var(--gutter)] py-20 lg:py-28">
         <h2 className="h-section">How to claim it</h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-3">
-          {claim.map((c, i) => (
-            <li key={c.t} className="border-t-2 border-snow pt-5">
-              <span className="font-display text-5xl font-bold text-snow">{i + 1}</span>
-              <p className="mt-2 font-display text-2xl font-bold text-snow">{c.t}</p>
+          {claim.map((c) => (
+            <li key={c.t} className="border-t-2 border-navy pt-5">
+              <p className="mt-2 font-display text-2xl font-bold text-navy">{c.t}</p>
               <p className="mt-1.5 text-ink/80">{c.b}</p>
             </li>
           ))}
@@ -53,7 +55,7 @@ export default function Guarantee() {
       </section>
 
       <section className="border-t border-line py-20 lg:py-28">
-        <div className="wrap">
+        <div className="px-[var(--gutter)]">
           <h2 className="h-section">Is it covered?</h2>
           <p className="mb-10 mt-3 max-w-[56ch] text-ink/85">
             The guarantee covers the cleaning we were booked to do. Pick the situation closest to yours.

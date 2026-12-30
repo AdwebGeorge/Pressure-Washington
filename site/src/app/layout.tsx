@@ -1,48 +1,54 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto_Slab, Source_Sans_3 } from "next/font/google";
+import { Bevan, Libre_Franklin } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileActionBar from "@/components/MobileActionBar";
+import PriceSheet from "@/components/PriceSheet";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { areaServed } from "@/lib/towns";
 
-// Roboto Slab matches the lettering in the logo lockups.
-const slab = Roboto_Slab({
-  variable: "--font-slab",
+// Bevan is a heavy slab cut for signs and posters, in keeping with the lettering in the logo lockups.
+const bevan = Bevan({
+  variable: "--font-bevan",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "400",
   display: "swap",
 });
 
-const source = Source_Sans_3({
-  variable: "--font-source",
+const libre = Libre_Franklin({
+  variable: "--font-libre",
   subsets: ["latin"],
   display: "swap",
 });
+
+// Link previews need images from an address that is live now. Vercel sets this to the real domain once it is connected.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(host ? `https://${host}` : site.url),
   title: {
-    default: "Pressure Washing Services: Fixed Price, Guaranteed | Pressure Washington",
+    default: "Southeast Houston Pressure Washing | Pressure Washington",
     template: "%s",
   },
   description:
-    "Your local pressure washing company. House washing, roof cleaning, driveways, decks, patios and gutters at a fixed price, with insured crews and a 7-day redo guarantee.",
+    "House, roof and driveway washing in Pearland, Friendswood, League City and Clear Lake. One fixed price the same day, and a free redo within 7 days.",
   openGraph: { siteName: site.name, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${slab.variable} ${source.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col pb-[4.25rem] md:pb-0">
+    <html lang="en" data-scroll-behavior="smooth" className={`${bevan.variable} ${libre.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col pb-[var(--bar)]">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-base focus:px-4 focus:py-2 focus:text-snow"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
@@ -56,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               slogan: site.slogan,
               telephone: site.phone.tel,
               email: site.email,
-              areaServed: { "@type": "State", name: "Texas" },
+              areaServed,
             },
             {
               "@context": "https://schema.org",
@@ -72,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <MobileActionBar />
+        <PriceSheet />
       </body>
     </html>
   );

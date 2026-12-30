@@ -52,7 +52,7 @@ export default function PropertyTabs() {
   const t = types.find((x) => x.key === key) ?? types[0];
   return (
     <div>
-      <div role="tablist" aria-label="Property type" className="flex gap-2 overflow-x-auto pb-2">
+      <div role="tablist" aria-label="Property type" className="flex flex-wrap gap-2">
         {types.map((x) => (
           <button
             key={x.key}
@@ -61,7 +61,7 @@ export default function PropertyTabs() {
             aria-selected={x.key === key}
             aria-controls="property-panel"
             onClick={() => setKey(x.key)}
-            className="choice shrink-0 whitespace-nowrap px-4 text-[0.95rem]"
+            className="choice px-4 text-[0.95rem]"
           >
             {x.label}
           </button>
@@ -85,7 +85,7 @@ export default function PropertyTabs() {
           <p className="mt-3 text-ink/85">{t.body}</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {t.items.map((i) => (
-              <li key={i} className="flex items-start gap-2.5 font-semibold text-snow">
+              <li key={i} className="flex items-start gap-2.5 font-semibold text-navy">
                 <Icon name="check" className="mt-0.5 size-5 shrink-0" strokeWidth={2.4} />
                 {i}
               </li>

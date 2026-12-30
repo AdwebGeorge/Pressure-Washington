@@ -1,21 +1,20 @@
-import Icon from "./Icon";
 import { proofPoints } from "@/lib/site";
 
-// Same three proof points, same order, on every page (playbook Ch. 6.6).
-export default function TrustStrip() {
+// Same three promises, same order, on every page (playbook Ch. 6.6). The home page sets them large under a heading.
+export default function TrustStrip({ title }: { title?: string }) {
   return (
-    <section aria-label="Our promise" className="border-y border-line bg-panel">
-      <ul className="wrap grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
-        {proofPoints.map((p) => (
-          <li key={p.key} className="flex items-start gap-4 py-6 md:px-8 md:py-8 md:first:pl-0 md:last:pr-0">
-            <Icon name={p.icon} className="mt-0.5 size-8 shrink-0 text-snow" strokeWidth={1.6} />
-            <div>
-              <p className="font-display text-xl font-bold text-snow">{p.title}</p>
-              <p className="mt-1 text-[0.98rem] text-ink/80">{p.body}</p>
+    <section aria-label={title ? undefined : "Our promises"} className="bg-navy text-white">
+      <div className={`px-[var(--gutter)] ${title ? "py-20 lg:py-32" : "py-10 lg:py-14"}`}>
+        {title ? <h2 className="mb-12 max-w-[11em] text-[clamp(2.375rem,1rem+5vw,5.75rem)] leading-[1.02] text-white lg:mb-20">{title}</h2> : null}
+        <dl className="grid border-t-[6px] border-double border-white md:grid-cols-3">
+          {proofPoints.map((p) => (
+            <div key={p.key} className="border-white/35 py-6 not-first:border-t md:px-8 md:pb-0 md:pt-8 md:not-first:border-l md:not-first:border-t-0 md:first:pl-0">
+              <dt className={`font-display ${title ? "h-card" : "text-xl lg:text-2xl"}`}>{p.title}</dt>
+              <dd className="mt-2.5 max-w-[30em] text-white/85">{p.body}</dd>
             </div>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
