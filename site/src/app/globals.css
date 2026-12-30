@@ -719,6 +719,7 @@ h3 {
 .flag-menu-canton > span:last-child {
   background: #1c2b4a;
   box-shadow: 0 0 0.5rem 0.875rem #1c2b4a;
+  clip-path: inset(-1.5rem -0.875rem -1.5rem -1.5rem);
 }
 .flag-menu-jet {
   left: 99%;
