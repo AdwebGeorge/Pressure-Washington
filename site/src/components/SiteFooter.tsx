@@ -31,13 +31,13 @@ export default function SiteFooter() {
             The Wright way to wash.
           </p>
           <div className="mt-6 grid gap-2">
-            <a href={telHref} className="flex items-center gap-3 font-semibold hover:underline">
+            <a href={telHref} className="tap flex items-center gap-3 font-semibold hover:underline">
               <Icon name="phone" className="size-5" /> {site.phone.display}
             </a>
-            <a href={smsHref} className="flex items-center gap-3 font-semibold hover:underline">
+            <a href={smsHref} className="tap flex items-center gap-3 font-semibold hover:underline">
               <Icon name="message" className="size-5" /> Text us
             </a>
-            <a href={mailHref} className="flex items-center gap-3 font-semibold hover:underline">
+            <a href={mailHref} className="tap flex items-center gap-3 font-semibold hover:underline">
               <Icon name="mail" className="size-5" /> {site.email}
             </a>
           </div>

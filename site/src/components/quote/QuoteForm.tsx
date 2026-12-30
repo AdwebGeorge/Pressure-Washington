@@ -431,7 +431,7 @@ function Summary({
             </li>
           ))}
         </ol>
-        <a href={telHref} onClick={() => track("tap_to_call", { from: "quote_summary" })} className="mt-6 flex items-center gap-2 font-semibold text-navy">
+        <a href={telHref} onClick={() => track("tap_to_call", { from: "quote_summary" })} className="tap mt-6 flex items-center gap-2 font-semibold text-navy">
           <Icon name="phone" className="size-5" /> Rather talk? {site.phone.display}
         </a>
       </div>

@@ -22,7 +22,7 @@ export default function CtaBand({
             <Link href={href} className="btn btn-on-red">
               {label}
             </Link>
-            <a href={telHref} className="font-bold underline underline-offset-4">
+            <a href={telHref} className="tap font-bold underline underline-offset-4">
               Call {site.phone.display}
             </a>
           </div>

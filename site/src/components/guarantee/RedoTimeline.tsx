@@ -36,7 +36,7 @@ export default function RedoTimeline() {
                 d === day ? (d <= 7 ? "bg-accent text-white" : "bg-muted text-white") : d <= 7 ? "bg-navy text-white hover:bg-navy-deep" : "bg-navy-tint text-muted"
               }`}
             >
-              <span className="text-[0.7rem] font-semibold md:text-[0.8rem]">{d === 0 ? "Job" : "Day"}</span>
+              <span className={`text-[0.75rem] font-semibold md:text-[0.8rem] ${d === 0 ? "" : "max-[23rem]:hidden"}`}>{d === 0 ? "Job" : "Day"}</span>
               <span className="font-display text-xl font-bold leading-none md:text-2xl">{d === 0 ? "✓" : d}</span>
             </button>
           </li>

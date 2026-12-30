@@ -21,16 +21,21 @@ const stripes = [
 ];
 
 const STAR = "M0-5 1.12-1.55 4.76-1.55 1.82.59 2.94 4.05 0 1.91-2.94 4.05-1.82.59-4.76-1.55-1.12-1.55Z";
-const stars = Array.from({ length: 9 }, (_, row) => Array.from({ length: row % 2 ? 5 : 6 }, (_, n) => [10 + n * 22 + (row % 2) * 11, 8 + row * 13])).flat();
+// Fifty stars, eleven rows of five and four, placed by percentage so they fill the blue at any size without stretching.
+const stars = Array.from({ length: 11 }, (_, row) =>
+  Array.from({ length: row % 2 ? 4 : 5 }, (_, n) => [(row % 2 ? 20 : 10) + n * 20, ((row + 0.5) / 11) * 100]),
+).flat();
 
 export default function FlagMenu({ open, pathname, onPick }: { open: boolean; pathname: string; onPick: () => void }) {
   return (
     <nav id="mobile-menu" aria-label="Menu" inert={!open} data-open={open || undefined} className="flag-menu xl:hidden">
       <div className="flag-menu-field">
         <Link href="/" onClick={onPick} className="flag-menu-canton" aria-label="Home">
-          <svg viewBox="0 0 130 120" className="flag-menu-stars" aria-hidden="true">
+          <svg className="flag-menu-stars" aria-hidden="true">
             {stars.map(([x, y]) => (
-              <path key={`${x} ${y}`} d={STAR} transform={`translate(${x} ${y})`} />
+              <svg key={`${x} ${y}`} x={`${x}%`} y={`${y}%`} overflow="visible">
+                <path d={STAR} />
+              </svg>
             ))}
           </svg>
           <span className="relative block">

@@ -55,10 +55,10 @@ export default function ContactPanel() {
             <Icon name={t.icon} className="size-8 text-navy" strokeWidth={1.6} />
             <p className="mt-3 font-display text-2xl font-bold text-navy">{t.key}</p>
             <p className="text-[0.95rem] text-ink/80">{t.note}</p>
-            <a href={t.href} onClick={() => track(t.event, { from: "contact" })} className="mt-4 break-all font-semibold text-navy underline underline-offset-4">
+            <a href={t.href} onClick={() => track(t.event, { from: "contact" })} className="tap mt-4 break-all text-[clamp(0.8125rem,4.2vw,1rem)] font-semibold text-navy underline underline-offset-4">
               {t.value}
             </a>
-            <button type="button" onClick={() => copy(t.key, t.value)} className="mt-4 flex items-center gap-2 self-start text-[0.9rem] font-semibold text-navy">
+            <button type="button" onClick={() => copy(t.key, t.value)} className="tap mt-4 flex items-center gap-2 self-start text-[0.9rem] font-semibold text-navy">
               <Icon name={copied === t.key ? "check" : "copy"} className="size-4" strokeWidth={2} />
               {copied === t.key ? "Copied" : "Copy"}
             </button>

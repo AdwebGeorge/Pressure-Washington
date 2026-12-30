@@ -202,6 +202,17 @@
     text-decoration-color: var(--color-navy);
     text-decoration-thickness: 2px;
   }
+  /* A line of text is about 24px tall. This gives lone links a 44px target for thumbs without moving anything. */
+  .text-link,
+  .tap {
+    position: relative;
+  }
+  .text-link::after,
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -0.625rem 0;
+  }
   /* Double rule, as on colonial broadsides and ledgers. */
   .card-top {
     border-top: 6px double var(--color-navy);
@@ -686,16 +697,23 @@ h3 {
   z-index: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 1.25rem;
   padding: 1rem 0.875rem 1rem var(--gutter);
-  background: var(--color-navy);
+  /* The navy of the original logo files, a step lighter than the page navy. */
+  background: #1c2b4a;
   color: #fff;
 }
 .flag-menu-stars {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-height: 34%;
+  height: 100%;
   fill: #fff;
+  opacity: 0.45;
+}
+.flag-menu-canton > span {
+  position: relative;
 }
 .flag-menu-jet {
   left: 99%;
@@ -707,6 +725,9 @@ h3 {
 @media (min-width: 640px) {
   .flag-menu-canton > span:first-of-type {
     width: 13rem;
+  }
+  .flag-menu-stars path {
+    transform: scale(1.5);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

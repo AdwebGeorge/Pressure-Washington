@@ -72,7 +72,7 @@ export default function LegalDoc({
                 >
                   {s.title}
                 </a>
-                <button type="button" onClick={() => copyLink(s.id)} className="px-2 text-[0.8rem] font-semibold text-muted" aria-label={`Copy link to ${s.title}`}>
+                <button type="button" onClick={() => copyLink(s.id)} className="tap px-2 text-[0.8rem] font-semibold text-muted" aria-label={`Copy link to ${s.title}`}>
                   {copied === s.id ? "Copied" : "Link"}
                 </button>
               </li>

@@ -89,7 +89,7 @@ export default function HomeFilm() {
             </p>
             <div className="my-3 grid grid-cols-2 md:my-4 gap-2.5">
               {surfaces.map((s) => (
-                <button key={s.shot} type="button" aria-pressed={picked.includes(s.shot)} onClick={() => toggle(s.shot)} className="choice justify-start">
+                <button key={s.shot} type="button" aria-pressed={picked.includes(s.shot)} onClick={() => toggle(s.shot)} className="choice justify-start max-[23rem]:gap-1.5 max-[23rem]:px-2.5">
                   <span className="choice-box">{picked.includes(s.shot) ? <Icon name="check" className="size-5" strokeWidth={3.4} /> : null}</span>
                   {s.label}
                 </button>
